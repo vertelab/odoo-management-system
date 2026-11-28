@@ -203,5 +203,32 @@
             <field name="size_threshold">250_employees</field>
         </record>
 
+        <!-- ── Uppdrag mot offentlig sektor ──────────────────────
+             En advokatbyrå tar ofta uppdrag åt myndigheter och i mål där
+             allmänna handlingar begärs ut. Två lagar styr det, och båda
+             saknades i paketet. -->
+
+        <record id="law_firm_osl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_law_firm"/>
+            <field name="name">Offentlighets- och sekretesslag (2009:400)</field>
+            <field name="sfs_number">2009:400</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">data</field>
+            <field name="description">21 kap. 16 §: sekretess i ärende om inträde i Advokatsamfundet, disciplinärt ingripande eller uteslutning — och i ärende enligt 7 a kap. penningtvättslagen. Gäller även vid uppdrag åt myndighet och vid begäran om utlämnande av allmän handling. Sekretessen gäller i högst femtio år för allmän handling.</field>
+            <field name="sequence">100</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="law_firm_fl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_law_firm"/>
+            <field name="name">Förvaltningslag (2017:900)</field>
+            <field name="sfs_number">2017:900</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">other</field>
+            <field name="description">Handläggning av ärenden hos myndighet: utredningsplikt, partsinsyn, motivering, överklagande. Relevant när byrån företräder klient i förvaltningsärende och när byrån själv är part, t.ex. i tillsynsärende från Advokatsamfundet eller Finansinspektionen.</field>
+            <field name="sequence">105</field>
+            <field name="min_employees">1</field>
+        </record>
+
     </data>
 </odoo>
