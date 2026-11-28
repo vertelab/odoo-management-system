@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_law_acknowledgement_root"
+              name="Lagefterlevnad"
+              parent="mgmtsystem.menu_mgmtsystem_main"
+              sequence="60"/>
+
+    <menuitem id="menu_law_acknowledgement"
+              name="Kvitteringar"
+              parent="menu_law_acknowledgement_root"
+              action="action_law_acknowledgement"
+              sequence="10"/>
+
+    <menuitem id="menu_law_ack_role"
+              name="Personalgrupper"
+              parent="menu_law_acknowledgement_root"
+              action="action_law_ack_role"
+              sequence="20"/>
+
+</odoo>

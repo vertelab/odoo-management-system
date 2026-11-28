@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_law_ack_role_user,law.ack.role user,model_law_ack_role,base.group_user,1,0,0,0
+access_law_ack_role_manager,law.ack.role manager,model_law_ack_role,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_law_acknowledgement_user,law.acknowledgement user,model_law_acknowledgement,base.group_user,1,1,1,0
+access_law_acknowledgement_manager,law.acknowledgement manager,model_law_acknowledgement,mgmtsystem.group_mgmtsystem_manager,1,1,1,1
+access_law_acknowledgement_hr,law.acknowledgement hr,model_law_acknowledgement,hr.group_hr_manager,1,1,1,1

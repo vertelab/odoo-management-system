@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend the law form with the acknowledgement block. The inherited
+         form is document_law's own; xpath after the last page keeps this
+         additive regardless of how that form is laid out. -->
+
+    <record id="view_law_form_acknowledgement" model="ir.ui.view">
+        <field name="name">document.law.form.acknowledgement</field>
+        <field name="model">document.law</field>
+        <field name="inherit_id" ref="document_law.view_law_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Kvitteringar" name="acknowledgements">
+                    <group>
+                        <field name="ack_required_role_ids" widget="many2many_tags"/>
+                        <field name="acknowledgement_count"/>
+                        <field name="acknowledgement_stale_count"
+                               decoration-warning="acknowledgement_stale_count &gt; 0"/>
+                    </group>
+                    <group>
+                        <button name="action_acknowledge_for_employee"
+                                type="object"
+                                string="Registrera kvittering"
+                                class="btn-link"/>
+                        <button name="action_view_acknowledgements"
+                                type="object"
+                                string="Visa alla kvitteringar"
+                                class="btn-link"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_law_list_acknowledgement" model="ir.ui.view">
+        <field name="name">document.law.list.acknowledgement</field>
+        <field name="model">document.law</field>
+        <field name="inherit_id" ref="document_law.view_law_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="acknowledgement_count" optional="hide"/>
+                <field name="acknowledgement_stale_count" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

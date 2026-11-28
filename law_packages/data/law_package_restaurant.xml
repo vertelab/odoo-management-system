@@ -90,19 +90,15 @@
             <field name="sfs_number">2018:2088</field>
             <field name="department">Socialdepartementet</field>
             <field name="category">alcohol</field>
-            <field name="description">Rökförbud på serveringsställen, tillstånd för tobaksförsäljning.</field>
+            <field name="description">2 § 5: rökning förbjuden i restauranger och på andra serveringsställen. 6 §: rökrum får finnas — bara en mindre del av ytan, utan servering, och personalen får bara tillfälligtvis vistas där. 2 § 10: även vid entréer. Gäller även e-cigaretter (1 § 3).</field>
             <field name="sequence">50</field>
         </record>
 
-        <record id="rest_rokning" model="bpm.law.package.line">
-            <field name="package_id" ref="law_package_restaurant"/>
-            <field name="name">Lag om rökfria miljöer (2019:373)</field>
-            <field name="sfs_number">2019:373</field>
-            <field name="department">Socialdepartementet</field>
-            <field name="category">alcohol</field>
-            <field name="description">Rökfria uteserveringar, entréer. Gäller även e-cigaretter.</field>
-            <field name="sequence">55</field>
-        </record>
+        <!-- Lag (2019:373) om rökfria miljöer finns inte i Riksdagens
+             författningsregister. Rökförbudet på serveringsställen ligger i
+             tobakslagen 2018:2088 2 § 5, med rökrum enligt 6 § — den raden
+             täcker alltså kravet. En separat rad för 2019:373 togs bort
+             2026-11-28: beteckningen gick inte att slå upp. -->
 
         <!-- Employment -->
         <record id="rest_aml" model="bpm.law.package.line">

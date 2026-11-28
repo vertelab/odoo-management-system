@@ -119,47 +119,83 @@ class BPMLawPackage(models.Model):
             rec.law_count = len(rec.line_ids)
 
     def action_apply_to_company(self):
-        """Create document.law records for all laws in this package."""
+        """Fetch every law in this package into document.law.
+
+        The package carries the SFS designation, not the law text. Fetching
+        goes through document_law.import_law_by_designation() so the record
+        gets the real Riksdagen document id (sfs-2006-804), the full text and
+        the current "t.o.m. SFS ..." marker. Writing the record by hand here
+        produced a stub whose rss_dok_id was the bare designation, which did
+        not collide with the imported record and left two rows for one law.
+
+        Agencies without a Riksdagen feed (Arbetsmiljöverket, Livsmedelsverket,
+        Boverket) cannot be fetched this way; those lines are reported back
+        instead of silently skipped.
+        """
         self.ensure_one()
         company = self.env.company
+        law_model = self.env["document.law"].with_company(company)
 
-        # Add company to active list
         self.company_ids = [(4, company.id)]
 
-        existing_sfs = self.env["document.law"].search([
-            ("company_id", "=", company.id),
-            ("rss_dok_id", "!=", False),
-        ]).mapped("rss_dok_id")
+        created = updated = 0
+        unchanged = 0
+        manual = []
 
-        created = 0
         for line in self.line_ids:
-            sfs_id = line.sfs_number
-            if sfs_id not in existing_sfs:
-                self.env["document.law"].create({
-                    "company_id": company.id,
-                    "rss_dok_id": sfs_id,
-                    "rss_titel": line.name,
-                    "rss_typ": "SFS",
-                    "stage": "draft",
-                    "rss_beteckning": line.sfs_number,
-                    "rss_organ": line.department or "",
-                    "active": True,
-                })
+            sfs = (line.sfs_number or "").strip()
+            if not sfs or not sfs[0].isdigit():
+                # AFS 2023:12, LIVSFS 2014:4, EG 852/2004 ... not in the
+                # Riksdagen catalogue.
+                manual.append(line.name)
+                continue
+            try:
+                result = law_model.import_law_by_designation(sfs)
+            except UserError:
+                manual.append(line.name)
+                continue
+            if result == "created":
                 created += 1
+            elif result == "updated":
+                updated += 1
+            else:
+                unchanged += 1
+
+            record = law_model.search(
+                [("company_id", "=", company.id), ("rss_beteckning", "=", sfs)],
+                limit=1,
+            )
+            if record:
+                line.document_law_id = record.id
+                if record.system_id:
+                    line.document_law_id.system_id = record.system_id
+
+        message = _(
+            "'%(package)s': %(created)d nya, %(updated)d uppdaterade, "
+            "%(unchanged)d oförändrade."
+        ) % {
+            "package": self.name,
+            "created": created,
+            "updated": updated,
+            "unchanged": unchanged,
+        }
+        if manual:
+            message += " " + _(
+                "%(count)d rader kräver manuell hämtning (myndighetsföreskrift "
+                "eller EU-förordning): %(names)s"
+            ) % {
+                "count": len(manual),
+                "names": ", ".join(manual),
+            }
 
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
             "params": {
                 "title": _("Package Applied"),
-                "message": _(
-                    "'%(package)s' activated: %(created)d new laws "
-                    "added to law monitoring."
-                ) % {
-                    "package": self.name,
-                    "created": created,
-                },
-                "type": "success",
+                "message": message,
+                "type": "warning" if manual else "success",
+                "sticky": bool(manual),
             },
         }
 
