@@ -438,12 +438,6 @@ SFS_LAW_DATABASE = {
         "lagennu_url": "https://lagen.nu/1992:18",
         "keywords": ["produktansvar", "skadestånd", "strikt"],
     },
-    "2008:486": {
-        "name": "Marknadsföringslag (2008:486)",
-        "department": "Finansdepartementet",
-        "lagennu_url": "https://lagen.nu/2008:486",
-        "keywords": ["marknadsföring", "reklam"],
-    },
     "2004:347": {
         "name": "Prisinformationslag (2004:347)",
         "department": "Finansdepartementet",
