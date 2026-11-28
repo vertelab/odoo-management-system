@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- Package: Accounting Firm (Redovisningsbyrå)           -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <record id="law_package_accounting" model="bpm.law.package">
+            <field name="name">Accounting Firm — Redovisningsbyrå</field>
+            <field name="description">Laws for a bookkeeping and accounting firm: the client money laundering duty, the Bookkeeping Act as a professional obligation, tax filing on behalf of clients, and the confidentiality that follows from handling someone else's finances.</field>
+            <field name="business_type">accounting</field>
+            <field name="size_category">micro</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- 1. Penningtvätt — byråns största personliga risk      -->
+        <!-- ══════════════════════════════════════════════════════ -->
+
+        <record id="acc_ptl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism</field>
+            <field name="sfs_number">2017:630</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">other</field>
+            <field name="description">2 kap. 4 §: redovisningskonsulter och revisionsverksamhet är verksamhetsutövare. Kräver kundkännedom, riskbedömning, övervakning och rapportering till Finanspolisen. Personligt ansvar för den som åsidosätter — sanktionsavgift från Finansinspektionen.</field>
+            <field name="sequence">10</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_ptf" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Förordning (2009:92) om åtgärder mot penningtvätt och finansiering av terrorism</field>
+            <field name="sfs_number">2009:92</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">other</field>
+            <field name="description">Verkställighet: identitetskontroll, dokumentation, bevarandetid.</field>
+            <field name="sequence">15</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- 2. Bokföring — yrkets kärna                           -->
+        <!-- ══════════════════════════════════════════════════════ -->
+
+        <record id="acc_bfl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Bokföringslag (1999:1078)</field>
+            <field name="sfs_number">1999:1078</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">accounting</field>
+            <field name="description">2 kap. 1 §: löpande bokföring, verifikationer, arkivering i 7 år. 6 kap.: räkenskapsavslut. Byrån ansvarar för att klientens bokföring uppfyller lagen — inte bara att den är gjord.</field>
+            <field name="sequence">20</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_arl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Årsredovisningslag (1995:1554)</field>
+            <field name="sfs_number">1995:1554</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">accounting</field>
+            <field name="description">Upprättande av årsredovisning, förvaltningsberättelse, noter. 6:10 hållbarhetsrapport vid 250+ anställda. 9:1 revisionsplikt.</field>
+            <field name="sequence">25</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_rl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Revisorslag (2001:883)</field>
+            <field name="sfs_number">2001:883</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">accounting</field>
+            <field name="description">Om byrån även utför revision: auktorisation, oberoende, god revisorssed. Revisor får inte samtidigt vara rådgivare i samma klient — jävsregler.</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- 3. Skatt — deklaration åt annan                       -->
+        <!-- ══════════════════════════════════════════════════════ -->
+
+        <record id="acc_sfl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Skatteförfarandelag (2011:1244)</field>
+            <field name="sfs_number">2011:1244</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">tax</field>
+            <field name="description">Deklaration, omprövning, överklagande. 3 kap.: deklarationsombud och behörighet. 49 kap.: skattetillägg. Byrån som ombud har eget ansvar för lämnade uppgifter.</field>
+            <field name="sequence">40</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_sff" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Skatteförfarandeförordning (2011:1261)</field>
+            <field name="sfs_number">2011:1261</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">tax</field>
+            <field name="description">Blanketter, elektronisk överföring, ombudsregistrering.</field>
+            <field name="sequence">45</field>
+        </record>
+
+        <record id="acc_ml" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Mervärdesskattelag (2023:200)</field>
+            <field name="sfs_number">2023:200</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">tax</field>
+            <field name="description">Momsdeklaration, avdragsrätt, omvänd skattskyldighet, EU-handel. Byrån redovisar klientens moms — fel här är klientens risk men byråns rykte.</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="acc_il" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Inkomstskattelag (1999:1229)</field>
+            <field name="sfs_number">1999:1229</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">tax</field>
+            <field name="description">Inkomstslagen, avskrivningar, periodiseringsfond, 3:12-reglerna för fåmansbolag.</field>
+            <field name="sequence">55</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- 4. Tystnadsplikt och data                             -->
+        <!-- ══════════════════════════════════════════════════════ -->
+
+        <record id="acc_gdpr" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (2018:218) med kompletterande bestämmelser till EU:s dataskyddsförordning</field>
+            <field name="sfs_number">2018:218</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">data</field>
+            <field name="description">Byrån är personuppgiftsbiträde åt klienten — biträdesavtal krävs. Egna anställdas uppgifter är byråns eget ansvar som personuppgiftsansvarig.</field>
+            <field name="sequence">60</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_osl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Offentlighets- och sekretesslag (2009:400)</field>
+            <field name="sfs_number">2009:400</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">data</field>
+            <field name="description">Relevant vid uppdrag åt offentlig sektor och vid utlämnande till myndighet.</field>
+            <field name="sequence">65</field>
+        </record>
+
+        <record id="acc_fhl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (2018:558) om företagshemligheter</field>
+            <field name="sfs_number">2018:558</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">ip</field>
+            <field name="description">Klientens affärshemligheter — byrån får inte röja eller utnyttja dem.</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- 5. Avtal och uppdrag                                  -->
+        <!-- ══════════════════════════════════════════════════════ -->
+
+        <record id="acc_avtal" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (1915:218) om avtal och andra rättshandlingar på förmögenhetsrättens område</field>
+            <field name="sfs_number">1915:218</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">corporate</field>
+            <field name="description">Uppdragsavtalet, fullmakt att företräda klienten mot Skatteverket och Bolagsverket.</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <record id="acc_ktjl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Konsumenttjänstlag (1985:716)</field>
+            <field name="sfs_number">1985:716</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">marketing</field>
+            <field name="description">Gäller uppdrag åt konsument — privatpersoners deklaration och bokföring. Fel i tjänsten, prisavdrag, skadestånd.</field>
+            <field name="sequence">85</field>
+        </record>
+
+        <record id="acc_mfl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Marknadsföringslag (2008:486)</field>
+            <field name="sfs_number">2008:486</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">marketing</field>
+            <field name="description">Byråns egen marknadsföring: god marknadsföringssed, vilseledande, jämförelser.</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <record id="acc_pil" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Prisinformationslag (2004:347)</field>
+            <field name="sfs_number">2004:347</field>
+            <field name="department">Finansdepartementet</field>
+            <field name="category">marketing</field>
+            <field name="description">Prisuppgifter i marknadsföring mot konsument.</field>
+            <field name="sequence">95</field>
+        </record>
+
+        <record id="acc_upl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (1960:729) om upphovsrätt till litterära och konstnärliga verk</field>
+            <field name="sfs_number">1960:729</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">ip</field>
+            <field name="description">Programvarulicenser, mallar, kalkylmodeller. Byråns egna arbetsmetoder är ofta upphovsrättsligt skyddade.</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- 6. Bolag och personal                                 -->
+        <!-- ══════════════════════════════════════════════════════ -->
+
+        <record id="acc_abl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Aktiebolagslag (2005:551)</field>
+            <field name="sfs_number">2005:551</field>
+            <field name="department">Justitiedepartementet</field>
+            <field name="category">corporate</field>
+            <field name="description">Byråns egen bolagsform — och de bolagsrättsliga frågor byrån hanterar åt klienter: bolagsstämma, styrelse, likvidation.</field>
+            <field name="sequence">110</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_aml" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Arbetsmiljölag (1977:1160)</field>
+            <field name="sfs_number">1977:1160</field>
+            <field name="department">Arbetsmarknadsdepartementet</field>
+            <field name="category">employment</field>
+            <field name="description">6 kap. 2 §: skyddsombud vid 5 anställda. 6 kap. 8 §: arbetsmiljökommitté vid 50. Kontorsarbete — AFS 2023:12 om bildskärmsarbete.</field>
+            <field name="sequence">115</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_afs_2023_1" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">AFS 2023:1 — Systematiskt arbetsmiljöarbete</field>
+            <field name="sfs_number">AFS 2023:1</field>
+            <field name="department">Arbetsmiljöverket</field>
+            <field name="category">employment</field>
+            <field name="description">Ersätter AFS 2001:1. SAM: undersöka, riskbedöma, åtgärda, följa upp.</field>
+            <field name="sequence">120</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_afs_2023_12" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">AFS 2023:12 — Utformning av arbetsplatser</field>
+            <field name="sfs_number">AFS 2023:12</field>
+            <field name="department">Arbetsmiljöverket</field>
+            <field name="category">employment</field>
+            <field name="description">Bildskärmsarbete, ergonomi, inomhusmiljö — kärnan för en kontorsbyrå.</field>
+            <field name="sequence">125</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_las" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (1982:80) om anställningsskydd</field>
+            <field name="sfs_number">1982:80</field>
+            <field name="department">Arbetsmarknadsdepartementet</field>
+            <field name="category">employment</field>
+            <field name="sequence">130</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_atl" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Arbetstidslag (1982:673)</field>
+            <field name="sfs_number">1982:673</field>
+            <field name="department">Arbetsmarknadsdepartementet</field>
+            <field name="category">employment</field>
+            <field name="description">Särskilt känsligt vid deklarationstider — övertid och dygnsvila.</field>
+            <field name="sequence">135</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_seml" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Semesterlag (1977:480)</field>
+            <field name="sfs_number">1977:480</field>
+            <field name="department">Arbetsmarknadsdepartementet</field>
+            <field name="category">employment</field>
+            <field name="sequence">140</field>
+            <field name="min_employees">1</field>
+        </record>
+
+        <record id="acc_diskr" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Diskrimineringslag (2008:567)</field>
+            <field name="sfs_number">2008:567</field>
+            <field name="department">Arbetsmarknadsdepartementet</field>
+            <field name="category">employment</field>
+            <field name="sequence">145</field>
+        </record>
+
+        <record id="acc_lso" model="bpm.law.package.line">
+            <field name="package_id" ref="law_package_accounting"/>
+            <field name="name">Lag (2003:778) om skydd mot olyckor</field>
+            <field name="sfs_number">2003:778</field>
+            <field name="department">Försvarsdepartementet</field>
+            <field name="category">safety</field>
+            <field name="description">2 kap. 2 §: släckutrustning och förebyggande brandskydd i kontorslokalen.</field>
+            <field name="sequence">150</field>
+            <field name="min_employees">1</field>
+        </record>
+
+    </data>
+</odoo>
