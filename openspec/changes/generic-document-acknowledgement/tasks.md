@@ -30,12 +30,12 @@
 
 ## 3. Migrering av `law_acknowledgement`
 
-- [ ] 3.1 `law.acknowledgement` → `_inherit` med `_table = "document_acknowledgement"`
-- [ ] 3.2 `law_id` som compute som läser/skriver `res_id` när
+- [x] 3.1 `law.acknowledgement` → `_inherit` med `_table = "document_acknowledgement"`
+- [x] 3.2 `law_id` som compute som läser/skriver `res_id` när
       `res_model = 'document.law'`
-- [ ] 3.3 Verifiera att befintliga poster är läsbara efter uppgradering
-- [ ] 3.4 Kör befintliga tester oförändrade — de ska vara gröna utan ändring
-- [ ] 3.5 Skriv avvecklingsnot i `__manifest__.py` med måldatum
+- [x] 3.3 Verifiera att befintliga poster är läsbara efter uppgradering
+- [x] 3.4 Kör befintliga tester oförändrade — de ska vara gröna utan ändring
+- [x] 3.5 Skriv avvecklingsnot i `__manifest__.py` med måldatum
 
 ## 4. `agreement_gdpr` — versionsberoendet
 
@@ -52,7 +52,7 @@
 - [x] 5.2 Beroenden: `document_ack`, `agreement_legal`
 - [x] 5.3 `agreement` får `acknowledgement_ids` och `ack_outstanding_count`
 - [x] 5.4 Vy på avtalet: vilka i personalen som läst gällande version
-- [ ] 5.5 `agreement_gdpr` visar kvitteringstäckning på inventeringen
+- [x] 5.5 `agreement_gdpr` visar kvitteringstäckning på inventeringen
 - [x] 5.6 **Inget godkännandeflöde** i denna modul — godkännande hör till
       `base_tier_validation` (design.md O2). Verifiera att modellen inte har
       `state`-fält eller `action_approve`.
