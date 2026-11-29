@@ -21,7 +21,13 @@ class MgmtsystemNonconformity(models.Model):
             ("road_accident", "Färdolycka"),
         ],
         string="Typ av händelse",
-        default="near_miss",
+        # INGEN default. Fältet sätts bara på avvikelser som faktiskt är
+        # arbetsmiljöhändelser. Med default='near_miss' fick varje
+        # kvalitetsavvikelse i databasen en händelsetyp, och
+        # `mgmtsystem.review.incident_statistics` räknade dem som tillbud i
+        # ledningens genomgång.
+        help="Sätts bara på avvikelser som är arbetsmiljöhändelser. Tomt "
+             "betyder att avvikelsen inte är en incident.",
     )
     reported_by_employee_id = fields.Many2one(
         "hr.employee",

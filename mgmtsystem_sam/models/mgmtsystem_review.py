@@ -46,12 +46,18 @@ class MgmtsystemReview(models.Model):
             if rec.year:
                 start_date = f"{rec.year}-01-01"
                 end_date = f"{rec.year}-12-31"
+                # Only work-environment events. `incident_type` is what makes
+                # a nonconformity an incident in this system; without the
+                # filter the figure counted every quality deviation in the
+                # database, and a management review reported them as
+                # workplace accidents.
                 rec.incident_statistics = self.env[
                     "mgmtsystem.nonconformity"
                 ].search_count(
                     [
                         ("create_date", ">=", start_date),
                         ("create_date", "<=", end_date),
+                        ("incident_type", "!=", False),
                     ]
                 )
             else:
