@@ -67,8 +67,24 @@ class TestLawAcknowledgementRules(BaseCommon):
 
     @classmethod
     def _acknowledgement(cls, employee):
+        """An acknowledgement needs something acknowledged.
+
+        `res_id` is required — a record that says "this person has read" must
+        name what they read. A document.law is created once and shared.
+        """
+        if not getattr(cls, "_law", None):
+            cls._law = cls.env["document.law"].create(
+                {"rss_dok_id": "sfs-2018-218", "rss_titel": "Dataskyddslag"}
+            )
         return cls.env["law.acknowledgement"].create(
-            {"employee_id": employee.id, "acknowledged_on": "2026-01-01"}
+            {
+                "employee_id": employee.id,
+                "acknowledged_on": "2026-01-01",
+                "res_id": cls._law.id,
+                "res_model": "document.law",
+                "res_name": cls._law.display_name,
+                "version": cls._law.rss_subtitel or "2026:1",
+            }
         )
 
     # ── an employee sees only their own ──────────────────────────────

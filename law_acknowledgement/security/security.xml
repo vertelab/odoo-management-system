@@ -16,11 +16,15 @@
              and must not grant read. Read comes from the own-records rule, or
              from the manager rule below. -->
 
+        <!-- Company-wide rule for managers only. If it were granted to
+             base.group_user as well, Odoo's OR across rules in the same group
+             would WIDEN the own-records rule and every employee could read
+             everyone's acknowledgement. -->
         <record id="rule_law_acknowledgement_company" model="ir.rule">
-            <field name="name">Law acknowledgement: multi-company</field>
+            <field name="name">Law acknowledgement: company-wide for managers</field>
             <field name="model_id" ref="model_law_acknowledgement"/>
             <field name="domain_force">[('company_id', 'in', company_ids)]</field>
-            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
             <field name="perm_read" eval="False"/>
         </record>
 
