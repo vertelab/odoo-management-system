@@ -20,7 +20,7 @@
 
 {
     'name': 'Management System: Law Acknowledgement',
-    'version': '2.0',
+    'version': '3.0',
     'summary': 'Who read which version of which law, and when.',
     'category': 'Management',
     'description': """
@@ -60,11 +60,14 @@ Law Acknowledgement
         - Coverage report: who is missing which acknowledgement
         - Optional hr.resume.line so it shows on the employee's CV
 
-    DEPRECATED as of 2.0. The model is now a view over
-    document.acknowledgement from document_ack, sharing its table. The generic
-    model came first in design and this one is kept only so existing
-    references resolve. Remove this module once no installation reports it as
-    installed; nothing is lost, because it has no table of its own.
+    DEPRECATED as of 2.0, reduced in 3.0. The model is a view over
+    document.acknowledgement from document_ack, sharing its table. law.ack.role
+    and the duplicate overrides of document.law and hr.employee were removed in
+    3.0 — the migration copied the four trade roles into document.ack.role and
+    repointed every relation, so only the model name remains.
+
+    Remove this module once no installation reports it as installed; nothing is
+    lost, because it has no table of its own.
     """,
     'author': 'Vertel Sverige AB',
     'website': 'https://vertel.se',
@@ -78,10 +81,8 @@ Law Acknowledgement
     'data': [
         'security/ir.model.access.csv',
         'security/security.xml',
-        'data/law_ack_roles.xml',
         'views/law_acknowledgement.xml',
         'views/document_law.xml',
-        'views/hr_employee.xml',
         'views/menu.xml',
     ],
     'application': False,

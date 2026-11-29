@@ -2,16 +2,26 @@
 <odoo>
     <data noupdate="0">
 
-        <!-- An acknowledgement is personal data. A manager may read and write
-             within the company; an ordinary employee sees only their own.
-             Without the second rule every employee could read everyone
-             else's record — the same hole hr_lunch had. -->
+        <!-- An acknowledgement is personal data. A manager may read within the
+             company; an ordinary employee sees only their own.
+
+             ⚠ THE HOLE THIS FIXES: both rules used to carry
+             groups=base.group_user with perm_read=True. Odoo ORs rules in the
+             same group, so the company rule WIDENED the own-records rule —
+             every employee could read everyone's acknowledgement. The comment
+             claimed the opposite. Same hole hr_lunch had (hardening 5.6).
+
+             The company rule therefore has perm_read=False: it exists to
+             constrain WRITE (a manager may not edit another company's record)
+             and must not grant read. Read comes from the own-records rule, or
+             from the manager rule below. -->
 
         <record id="rule_law_acknowledgement_company" model="ir.rule">
             <field name="name">Law acknowledgement: multi-company</field>
             <field name="model_id" ref="model_law_acknowledgement"/>
             <field name="domain_force">[('company_id', 'in', company_ids)]</field>
             <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="False"/>
         </record>
 
         <record id="rule_law_acknowledgement_own" model="ir.rule">
@@ -19,6 +29,21 @@
             <field name="model_id" ref="model_law_acknowledgement"/>
             <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
             <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- A manager reads the whole company. This is a SEPARATE rule with a
+             separate group, not a widening of the employee rule: a group's
+             rules are ORed, so putting hr.group_hr_manager on the own-records
+             rule would have given managers nothing extra. -->
+        <record id="rule_law_acknowledgement_manager" model="ir.rule">
+            <field name="name">Law acknowledgement: manager reads the company</field>
+            <field name="model_id" ref="model_law_acknowledgement"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
             <field name="perm_read" eval="True"/>
             <field name="perm_write" eval="False"/>
             <field name="perm_create" eval="False"/>

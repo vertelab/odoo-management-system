@@ -12,10 +12,4 @@
               action="action_law_acknowledgement"
               sequence="10"/>
 
-    <menuitem id="menu_law_ack_role"
-              name="Personalgrupper"
-              parent="menu_law_acknowledgement_root"
-              action="action_law_ack_role"
-              sequence="20"/>
-
 </odoo>

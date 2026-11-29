@@ -104,28 +104,5 @@
         <field name="help">Inga kvitteringar ännu. En kvittering registrerar att en person läst en viss version av en lag.</field>
     </record>
 
-    <!-- ══════════════════════════════════════════════════════ -->
-    <!-- Roles                                                 -->
-    <!-- ══════════════════════════════════════════════════════ -->
-
-    <record id="view_law_ack_role_list" model="ir.ui.view">
-        <field name="name">law.ack.role.list</field>
-        <field name="model">law.ack.role</field>
-        <field name="arch" type="xml">
-            <list string="Roles" editable="bottom">
-                <field name="sequence" widget="handle"/>
-                <field name="name"/>
-                <field name="code"/>
-                <field name="description"/>
-                <field name="active" widget="boolean_toggle"/>
-            </list>
-        </field>
-    </record>
-
-    <record id="action_law_ack_role" model="ir.actions.act_window">
-        <field name="name">Personalgrupper</field>
-        <field name="res_model">law.ack.role</field>
-        <field name="view_mode">list,form</field>
-    </record>
 
 </odoo>

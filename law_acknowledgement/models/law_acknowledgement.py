@@ -45,32 +45,6 @@ from odoo import api, fields, models
 _logger = logging.getLogger(__name__)
 
 
-class LawAckRole(models.Model):
-    """DEPRECATED — use document.ack.role.
-
-    Kept so existing data and references resolve. The two are not the same
-    table: law.ack.role still has its own rows from before the split, and the
-    migration copies the relation but not the role records themselves. A
-    follow-up should merge them; until then this model is read-only in
-    practice.
-    """
-
-    _name = "law.ack.role"
-    _description = "Law acknowledgement role (deprecated)"
-    _order = "sequence, name"
-
-    name = fields.Char(required=True, translate=True)
-    code = fields.Char(
-        required=True,
-        help="Stable identifier used in data and reports, e.g. 'all_staff'.",
-    )
-    sequence = fields.Integer(default=10)
-    description = fields.Text(
-        help="What this group has to know, and the legal basis for it.",
-    )
-    active = fields.Boolean(default=True)
-
-
 class LawAcknowledgement(models.Model):
     """DEPRECATED — a law-shaped view over document.acknowledgement.
 
@@ -153,10 +127,10 @@ class LawAcknowledgement(models.Model):
     # relation table — Odoo raises "use the same table and columns". The data
     # lives in document.acknowledgement.role_ids.
     #
-    # document.acknowledgement.role_ids points at document.ack.role, not at
-    # law.ack.role. The old role records are left in place; the migration
-    # copies the relation, not the role table. Merging the two role tables is
-    # a separate job, noted in the module docstring.
+    # Shares document.acknowledgement.role_ids: same table, same relation.
+    # The old law.ack.role table was merged into document.ack.role by the
+    # 18.0.3.0.0 migration, which matched on code so all_staff and management
+    # were not duplicated.
     role_ids = fields.Many2many(
         "document.ack.role", string="Roles",
         help="Alias of document.acknowledgement.role_ids.",
