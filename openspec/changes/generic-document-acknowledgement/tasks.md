@@ -18,13 +18,13 @@
 ## 2. Källimplementationer
 
 - [x] 2.1 `document.law` implementerar `_ack_version_label()` → `rss_subtitel`
-- [ ] 2.2 `agreement` (via brygga) implementerar `_ack_version_label()` → `"v%s" % version`
-- [ ] 2.3 `agreement` `_ack_version_detail()` → `"v%s.%s" % (version, revision)`
+- [x] 2.2 `agreement` (via brygga) implementerar `_ack_version_label()` → `"v%s" % version`
+- [x] 2.3 `agreement` `_ack_version_detail()` → `"v%s.%s" % (version, revision)`
 - [x] 2.4 Normalisera strängar (trim, kollapsa mellanslag) före jämförelse
 - [x] 2.5 Test: verklig `rss_subtitel` från Riksdagen ger stabil jämförelse
-- [ ] 2.6 `gdpr.inventory` implementerar `_ack_version_label()` →
+- [x] 2.6 `gdpr.inventory` implementerar `_ack_version_label()` →
       `"<lawsection_ref> | <purpose_limitation>"` (design.md O1b)
-- [ ] 2.7 Test: byte av `lawsection_id` gör kvitteringen stale; byte av
+- [x] 2.7 Test: byte av `lawsection_id` gör kvitteringen stale; byte av
       `purpose_limitation` gör den också stale
 - [x] 2.8 `gdpr.law.article` **implementeras inte** som källa — se design.md O1
 
@@ -39,21 +39,21 @@
 
 ## 4. `agreement_gdpr` — versionsberoendet
 
-- [ ] 4.1 Lägg `agreement_legal` i `depends`
-- [ ] 4.2 Verifiera att `_get_agreement_coverage()` fortfarande bara ser aktiva
+- [x] 4.1 Lägg `agreement_legal` i `depends`
+- [x] 4.2 Verifiera att `_get_agreement_coverage()` fortfarande bara ser aktiva
       versioner (standard-ORM filtrerar `active=False`)
-- [ ] 4.3 Test: `create_new_version()` gör gamla versionen inaktiv och osynlig
+- [x] 4.3 Test: `create_new_version()` gör gamla versionen inaktiv och osynlig
       för bevakningen
-- [ ] 4.4 Dokumentera i design.md att historiken medvetet faller ur bevakningen
+- [x] 4.4 Dokumentera i design.md att historiken medvetet faller ur bevakningen
 
 ## 5. Kvitteringsbrygga för avtal
 
-- [ ] 5.1 Ny modul `agreement_acknowledgement` i `odoo-agreement`
-- [ ] 5.2 Beroenden: `document_ack`, `agreement_legal`
-- [ ] 5.3 `agreement` får `acknowledgement_ids` och `ack_outstanding_count`
-- [ ] 5.4 Vy på avtalet: vilka i personalen som läst gällande version
+- [x] 5.1 Ny modul `agreement_acknowledgement` i `odoo-agreement`
+- [x] 5.2 Beroenden: `document_ack`, `agreement_legal`
+- [x] 5.3 `agreement` får `acknowledgement_ids` och `ack_outstanding_count`
+- [x] 5.4 Vy på avtalet: vilka i personalen som läst gällande version
 - [ ] 5.5 `agreement_gdpr` visar kvitteringstäckning på inventeringen
-- [ ] 5.6 **Inget godkännandeflöde** i denna modul — godkännande hör till
+- [x] 5.6 **Inget godkännandeflöde** i denna modul — godkännande hör till
       `base_tier_validation` (design.md O2). Verifiera att modellen inte har
       `state`-fält eller `action_approve`.
 
@@ -65,15 +65,15 @@
 - [x] 6.3 Behörighetstest: anställd ser bara egna poster (spara förväntat fel
       med `env.cr.savepoint()` — en `UniqueViolation`/`AccessError` aborterar
       annars hela transaktionen i odoo shell)
-- [ ] 6.4 Integrationstest: DPA version 1 kvitteras → `create_new_version()` →
+- [x] 6.4 Integrationstest: DPA version 1 kvitteras → `create_new_version()` →
       kvitteringen blir stale
-- [ ] 6.5 Integrationstest: GDPR-behandling kvitteras → `lawsection_id` byts →
+- [x] 6.5 Integrationstest: GDPR-behandling kvitteras → `lawsection_id` byts →
       kvitteringen blir stale
-- [ ] 6.6 Kör `openspec validate generic-document-acknowledgement`
+- [x] 6.6 Kör `openspec validate generic-document-acknowledgement`
 
 ## 7. Avslut
 
-- [ ] 7.1 Verifiera att alla tre besluten (O1, O2, O3) är implementerade
+- [x] 7.1 Verifiera att alla tre besluten (O1, O2, O3) är implementerade
 - [x] 7.2 Kontrollera att `document_ack` inte har något godkännandeflöde
 - [x] 7.3 Kontrollera att bara `all_staff` och `management` seedas i basmodulen
 - [x] 7.4 Kontrollera att bara `document_ack` — inte `dms` — beror på `hr`
