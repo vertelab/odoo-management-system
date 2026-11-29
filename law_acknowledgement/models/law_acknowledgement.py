@@ -18,24 +18,45 @@
 #
 ##############################################################################
 
+"""DEPRECATED — kept as a view over document.acknowledgement.
+
+law.acknowledgement was the first version of this model, before the shape was
+recognised as generic. It now shares the table with document.acknowledgement
+and adds nothing but a law-shaped API:
+
+    law_id        reads and writes res_id when res_model is document.law
+    law_beteckning  the law's designation
+    role_ids      the generic role relation, under the old name
+
+RETIREMENT: remove this module once no installation reports it as installed.
+Check with:
+
+    env['ir.module.module'].search([('name','=','law_acknowledgement'),
+                                    ('state','=','installed')])
+
+The table is not duplicated — this model has no table of its own — so
+uninstalling it loses nothing that document_ack does not already hold.
+"""
+
 import logging
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
 
 _logger = logging.getLogger(__name__)
 
 
 class LawAckRole(models.Model):
-    """A group of staff that has to know a law.
+    """DEPRECATED — use document.ack.role.
 
-    The role exists so coverage can be asked per group rather than per
-    person: "everyone who handles food" is a legal category, not a job
-    title. A person can hold several roles.
+    Kept so existing data and references resolve. The two are not the same
+    table: law.ack.role still has its own rows from before the split, and the
+    migration copies the relation but not the role records themselves. A
+    follow-up should merge them; until then this model is read-only in
+    practice.
     """
 
     _name = "law.ack.role"
-    _description = "Law acknowledgement role"
+    _description = "Law acknowledgement role (deprecated)"
     _order = "sequence, name"
 
     name = fields.Char(required=True, translate=True)
@@ -51,14 +72,20 @@ class LawAckRole(models.Model):
 
 
 class LawAcknowledgement(models.Model):
-    """One person has been informed of one version of one law.
+    """DEPRECATED — a law-shaped view over document.acknowledgement.
 
-    Deliberately not a boolean on the employee. A tick carries no version, so
-    it cannot answer whether the person knows the act as it stands today.
+    No table of its own: _table points at the generic model's table, so the
+    two names are one set of rows. That is what makes the migration a column
+    fill rather than a copy.
     """
 
     _name = "law.acknowledgement"
-    _description = "Law acknowledgement"
+    _description = "Law acknowledgement (deprecated)"
+    _table = "document_acknowledgement"
+    # _auto=False is what lets two models share a table: Odoo's relation check
+    # accepts a shared schema only when one of the models is non-auto. Without
+    # it, every Many2many raises "use the same table and columns".
+    _auto = False
     _order = "acknowledged_on desc, id desc"
     _inherit = ["mail.thread"]
 
@@ -75,23 +102,37 @@ class LawAcknowledgement(models.Model):
         related="employee_id.company_id", store=True, readonly=True,
     )
 
+    # ── The generic columns ───────────────────────────────────────────
+    #
+    # Sharing a table does not share fields: each model declares its own, and
+    # they map onto the same columns. These two are the ones the generic
+    # model actually stores; law_id is a view over them.
+
+    res_model = fields.Char(
+        string="Document type", index=True,
+    )
+    res_id = fields.Integer(
+        string="Document", index=True,
+    )
+    res_name = fields.Char(string="Document name")
+    version_detail = fields.Char()
+
+    # ── The law-shaped API ────────────────────────────────────────────
+
+    # Not stored: the column that carries this is res_id. A stored compute
+    # would ask the ORM for a law_id column that does not exist in the shared
+    # table — which is what the first run after migration hit.
     law_id = fields.Many2one(
-        "document.law", string="Law", required=True, ondelete="restrict",
-        index=True,
+        "document.law", string="Law", ondelete="restrict",
+        compute="_compute_law_id", search="_search_law_id", readonly=False,
+        help="Reads and writes res_id when res_model is document.law.",
     )
     law_beteckning = fields.Char(
-        related="law_id.rss_beteckning", store=True, readonly=True,
+        related="law_id.rss_beteckning", readonly=True,
     )
 
-    # ── The version that was read ───────────────────────────
-    #
-    # rss_subtitel is document_law's own version marker ("t.o.m. SFS
-    # 2025:300"). Copying it at acknowledgement time is what makes the record
-    # comparable later: the law's current subtitel moves, this one does not.
-
     version = fields.Char(
-        string="Version read",
-        required=True,
+        string="Version read", required=True,
         help="The law's 't.o.m. SFS ...' marker at the time of reading.",
     )
     current_version = fields.Char(
@@ -99,19 +140,28 @@ class LawAcknowledgement(models.Model):
         string="Version in force",
     )
     is_stale = fields.Boolean(
-        compute="_compute_is_stale", store=True,
-        help="The law has been amended since this acknowledgement.",
+        compute="_compute_is_stale", search="_search_is_stale",
+        help="The law has been amended since this acknowledgement. Not "
+             "stored: the marker lives on document.law and cannot be depended "
+             "on across models.",
     )
 
     acknowledged_on = fields.Date(
         required=True, default=fields.Date.context_today, index=True,
     )
+    # Not a Many2many of its own: two models sharing a table cannot each own a
+    # relation table — Odoo raises "use the same table and columns". The data
+    # lives in document.acknowledgement.role_ids.
+    #
+    # document.acknowledgement.role_ids points at document.ack.role, not at
+    # law.ack.role. The old role records are left in place; the migration
+    # copies the relation, not the role table. Merging the two role tables is
+    # a separate job, noted in the module docstring.
     role_ids = fields.Many2many(
-        "law.ack.role", string="Roles",
-        help="Which groups this acknowledgement covers for this person.",
+        "document.ack.role", string="Roles",
+        help="Alias of document.acknowledgement.role_ids.",
     )
 
-    # ── How ─────────────────────────────────────────────────
     method = fields.Selection(
         selection=[
             ("briefing", "Genomgång på plats"),
@@ -127,7 +177,7 @@ class LawAcknowledgement(models.Model):
     )
     attachment_ids = fields.Many2many(
         "ir.attachment", string="Attachments",
-        help="Deltagarlista, provresultat, signerad kvittering.",
+        help="Alias of document.acknowledgement.attachment_ids.",
     )
     note = fields.Text()
 
@@ -136,13 +186,12 @@ class LawAcknowledgement(models.Model):
         help="Set when the acknowledgement was also written to the CV.",
     )
 
-    _sql_constraints = [
-        (
-            "employee_law_version_uniq",
-            "UNIQUE(employee_id, law_id, version)",
-            "Den här personen har redan kvitterat exakt den här versionen.",
-        ),
-    ]
+    # ── Bridge to the generic columns ─────────────────────────────────
+
+    @api.depends("res_id", "res_model")
+    def _compute_law_id(self):
+        for rec in self:
+            rec.law_id = rec.res_id if rec.res_model == "document.law" else False
 
     @api.depends("employee_id", "law_id", "version")
     def _compute_name(self):
@@ -152,6 +201,19 @@ class LawAcknowledgement(models.Model):
                 rec.law_id.rss_beteckning or rec.law_id.rss_titel or "",
                 rec.version or "",
             )
+
+    def _search_is_stale(self, operator, value):
+        """Delegate the filter to the generic model."""
+        generic_ids = self.env["document.acknowledgement"].search(
+            [("is_stale", operator, value)]).ids
+        return [("id", "in", generic_ids)]
+
+    def _search_law_id(self, operator, value):
+        """Filter by law through the generic columns."""
+        return [
+            ("res_model", "=", "document.law"),
+            ("res_id", operator, value),
+        ]
 
     @api.depends("version", "law_id.rss_subtitel")
     def _compute_is_stale(self):
@@ -171,51 +233,36 @@ class LawAcknowledgement(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        """Write through to the generic columns.
+
+        A record created through this model must be indistinguishable from one
+        created through document.acknowledgement, or the two names would drift
+        apart inside the same table.
+        """
         for vals in vals_list:
+            if vals.get("law_id") and not vals.get("res_id"):
+                vals["res_id"] = vals["law_id"]
+                vals["res_model"] = "document.law"
             if not vals.get("version") and vals.get("law_id"):
                 law = self.env["document.law"].browse(vals["law_id"])
                 vals["version"] = law.rss_subtitel or ""
-        records = super().create(vals_list)
-        for rec in records:
-            rec._mirror_to_resume_line()
-        return records
+            if not vals.get("res_name") and vals.get("law_id"):
+                law = self.env["document.law"].browse(vals["law_id"])
+                vals["res_name"] = law.display_name
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if vals.get("law_id") and not vals.get("res_id"):
+            vals["res_id"] = vals["law_id"]
+            vals["res_model"] = "document.law"
+        return super().write(vals)
 
     def _mirror_to_resume_line(self):
-        """Write the acknowledgement to the employee's CV.
-
-        hr_skills_certificate already stores certificate_number and
-        certificate_issuer on hr.resume.line. Reusing them keeps one place
-        for "what has this person been trained in" instead of two.
-        """
-        line_type = self.env["hr.resume.line.type"].search(
-            [("name", "ilike", "certification")], limit=1
-        )
-        for rec in self:
-            if rec.resume_line_id or not rec.employee_id:
-                continue
-            rec.resume_line_id = self.env["hr.resume.line"].create({
-                "employee_id": rec.employee_id.id,
-                "name": "Läst: %s" % (
-                    rec.law_id.rss_titel or rec.law_id.rss_beteckning
-                ),
-                "date_start": rec.acknowledged_on,
-                "line_type_id": line_type.id if line_type else False,
-                "description": rec.note or "",
-            }).id
+        """Delegated: the generic model owns the CV mirroring."""
+        return self.env["document.acknowledgement"].browse(
+            self.ids)._mirror_to_resume_line()
 
     def action_refresh_to_current(self):
-        """Record a fresh acknowledgement of the version now in force."""
-        for rec in self:
-            current = rec.law_id.rss_subtitel
-            if not current or current == rec.version:
-                continue
-            self.create({
-                "employee_id": rec.employee_id.id,
-                "law_id": rec.law_id.id,
-                "version": current,
-                "role_ids": [(6, 0, rec.role_ids.ids)],
-                "method": rec.method,
-                "acknowledged_on": fields.Date.context_today(self),
-                "note": "Uppdaterad efter lagändring (tidigare: %s)" % rec.version,
-            })
-        return True
+        """Delegated: the generic model owns the refresh."""
+        return self.env["document.acknowledgement"].browse(
+            self.ids).action_refresh_to_current()

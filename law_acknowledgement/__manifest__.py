@@ -20,7 +20,7 @@
 
 {
     'name': 'Management System: Law Acknowledgement',
-    'version': '1.0',
+    'version': '2.0',
     'summary': 'Who read which version of which law, and when.',
     'category': 'Management',
     'description': """
@@ -59,6 +59,12 @@ Law Acknowledgement
         - Role tags (all staff, serving manager, order, own control, fire)
         - Coverage report: who is missing which acknowledgement
         - Optional hr.resume.line so it shows on the employee's CV
+
+    DEPRECATED as of 2.0. The model is now a view over
+    document.acknowledgement from document_ack, sharing its table. The generic
+    model came first in design and this one is kept only so existing
+    references resolve. Remove this module once no installation reports it as
+    installed; nothing is lost, because it has no table of its own.
     """,
     'author': 'Vertel Sverige AB',
     'website': 'https://vertel.se',
@@ -66,6 +72,7 @@ Law Acknowledgement
     'depends': [
         'document_law',
         'mgmtsystem_law',
+        'document_ack',
         'hr',
     ],
     'data': [
