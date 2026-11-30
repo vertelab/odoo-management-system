@@ -73,7 +73,12 @@ class TestLawAcknowledgementRules(BaseCommon):
         name what they read. A document.law is created once and shared.
         """
         if not getattr(cls, "_law", None):
-            cls._law = cls.env["document.law"].create(
+            # Search first: document_law has unique(company_id, rss_dok_id),
+            # and the test database already holds this act from the import.
+            # Creating it unconditionally hit that constraint.
+            cls._law = cls.env["document.law"].search(
+                [("rss_dok_id", "=", "sfs-2018-218")], limit=1
+            ) or cls.env["document.law"].create(
                 {"rss_dok_id": "sfs-2018-218", "rss_titel": "Dataskyddslag"}
             )
         return cls.env["law.acknowledgement"].create(
