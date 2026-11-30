@@ -21,6 +21,7 @@
             <field name="description">Grundläggande för bolagsstyrning, styrelsearbete och aktieägarfrågor.</field>
             <field name="sequence">10</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Accounting -->
@@ -32,6 +33,7 @@
             <field name="category">accounting</field>
             <field name="description">Krav på löpande bokföring, verifikationer och arkivering.</field>
             <field name="sequence">20</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_arl" model="bpm.law.package.line">
@@ -42,6 +44,8 @@
             <field name="category">accounting</field>
             <field name="description">Krav på årsredovisning, förvaltningsberättelse och revisionsberättelse.</field>
             <field name="sequence">30</field>
+            <field name="size_category">large</field>
+            <field name="size_threshold">250_employees</field>
         </record>
 
         <record id="consulting_revisorslag" model="bpm.law.package.line">
@@ -52,6 +56,7 @@
             <field name="category">accounting</field>
             <field name="description">Regler för revisorer och revisionsverksamhet. Gäller om bolaget har revisionsplikt.</field>
             <field name="sequence">35</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Tax -->
@@ -63,6 +68,7 @@
             <field name="category">tax</field>
             <field name="description">Regler för moms, faktureringskrav, avdragsrätt och redovisningsperioder.</field>
             <field name="sequence">40</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_il" model="bpm.law.package.line">
@@ -73,6 +79,7 @@
             <field name="category">tax</field>
             <field name="description">Regler för beskattning av näringsverksamhet, fåmansbolag (3:12), periodiseringsfond.</field>
             <field name="sequence">50</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Employment -->
@@ -85,6 +92,8 @@
             <field name="description">Grundläggande krav på arbetsmiljö, systematiskt arbetsmiljöarbete (SAM).</field>
             <field name="sequence">60</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="consulting_las" model="bpm.law.package.line">
@@ -96,6 +105,8 @@
             <field name="description">Regler för anställning, uppsägning och avsked.</field>
             <field name="sequence">70</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="consulting_disk" model="bpm.law.package.line">
@@ -106,6 +117,8 @@
             <field name="category">employment</field>
             <field name="description">Förbud mot diskriminering, krav på aktiva åtgärder.</field>
             <field name="sequence">80</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <!-- Data Protection -->
@@ -118,6 +131,7 @@
             <field name="description">Behandling av personuppgifter, kunddata, samtycke, personuppgiftsbiträdesavtal.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_lekk" model="bpm.law.package.line">
@@ -128,6 +142,7 @@
             <field name="category">data</field>
             <field name="description">Regler för elektronisk kommunikation, cookies, datalagring.</field>
             <field name="sequence">100</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- IP -->
@@ -139,6 +154,7 @@
             <field name="category">ip</field>
             <field name="description">Skydd för litterära och konstnärliga verk, datorprogram, databaser.</field>
             <field name="sequence">110</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_fsl" model="bpm.law.package.line">
@@ -149,6 +165,7 @@
             <field name="category">ip</field>
             <field name="description">Skydd för företagshemligheter, kundlistor, affärsmetoder, know-how.</field>
             <field name="sequence">115</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Marketing -->
@@ -160,6 +177,7 @@
             <field name="category">marketing</field>
             <field name="description">Regler för marknadsföring, vilseledande reklam, jämförande reklam.</field>
             <field name="sequence">120</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_avtl" model="bpm.law.package.line">
@@ -170,6 +188,7 @@
             <field name="category">other</field>
             <field name="description">Grundläggande regler för avtalsslut, fullmakt, ogiltighet.</field>
             <field name="sequence">130</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_ktjl" model="bpm.law.package.line">
@@ -180,6 +199,7 @@
             <field name="category">marketing</field>
             <field name="description">Regler för tjänster mot konsument. Relevant om konsulttjänster säljs till privatpersoner.</field>
             <field name="sequence">140</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_penningtvatt" model="bpm.law.package.line">
@@ -190,6 +210,7 @@
             <field name="category">other</field>
             <field name="description">Gäller för vissa konsulttjänster (juridik, redovisning). Kundkännedom, rapporteringsplikt.</field>
             <field name="sequence">150</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_afs_2023_12" model="bpm.law.package.line">
@@ -201,6 +222,7 @@
             <field name="description">4 kap. 3 §: arbetsgivaren ska se till att det finns rutiner för att alla arbetstagare kan utrymma arbetsplatsen, och att utrymningsövningar genomförs så att kunskapen är aktuell. 4 kap. om utrymning, larm och brandskydd.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="consulting_lso" model="bpm.law.package.line">
@@ -212,6 +234,7 @@
             <field name="description">2 kap. 2 §: fastighetsägare och verksamhetsutövare ska bedriva systematiskt brandskyddsarbete (SBA) och dokumentera det. Krav på utrymningsorganisation och brandskyddsorganisation.</field>
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
     </data>

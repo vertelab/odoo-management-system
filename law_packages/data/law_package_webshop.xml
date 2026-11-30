@@ -21,6 +21,7 @@
             <field name="category">marketing</field>
             <field name="description">14 dagars ångerrätt, informationskrav före köp, ångerrättsblankett.</field>
             <field name="sequence">10</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_kkl" model="bpm.law.package.line">
@@ -29,6 +30,7 @@
             <field name="sfs_number">2022:260</field>
             <field name="category">marketing</field>
             <field name="sequence">15</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- E-commerce specific -->
@@ -40,6 +42,7 @@
             <field name="category">marketing</field>
             <field name="description">Krav på företagsinformation, organisationsnummer, kontaktuppgifter på webbplatsen.</field>
             <field name="sequence">20</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Digital Services -->
@@ -51,6 +54,7 @@
             <field name="category">marketing</field>
             <field name="description">Transparens, rapporteringskrav, klagomålshantering. Gäller alla onlineplattformar.</field>
             <field name="sequence">25</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_dma" model="bpm.law.package.line">
@@ -60,6 +64,7 @@
             <field name="category">marketing</field>
             <field name="description">Gäller större plattformar. Rättvis konkurrens på digitala marknader.</field>
             <field name="sequence">27</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- GDPR / ePrivacy -->
@@ -72,6 +77,7 @@
             <field name="sequence">30</field>
             <field name="size_threshold">250_emp_40m</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_lekk" model="bpm.law.package.line">
@@ -81,6 +87,7 @@
             <field name="category">data</field>
             <field name="description">Cookie-lagen. Samtycke för cookies, tracking, nyhetsbrev.</field>
             <field name="sequence">35</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Payments -->
@@ -92,6 +99,7 @@
             <field name="category">other</field>
             <field name="description">Regler för betalningar, återbetalning, behörighet.</field>
             <field name="sequence">40</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_psd2" model="bpm.law.package.line">
@@ -101,6 +109,7 @@
             <field name="category">other</field>
             <field name="description">Stark kundautentisering (SCA), öppna betalgränssnitt.</field>
             <field name="sequence">45</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Marketing -->
@@ -111,6 +120,7 @@
             <field name="category">marketing</field>
             <field name="description">Prismarknadsföring, reapriser, ursprungsmärkning, influencer marketing.</field>
             <field name="sequence">50</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_prisinform" model="bpm.law.package.line">
@@ -120,6 +130,7 @@
             <field name="category">marketing</field>
             <field name="description">Totalpris inkl. moms ska framgå. Dolda avgifter förbjudna.</field>
             <field name="sequence">55</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Product Safety -->
@@ -129,6 +140,7 @@
             <field name="sfs_number">2004:451</field>
             <field name="category">product</field>
             <field name="sequence">60</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- IP -->
@@ -139,6 +151,7 @@
             <field name="category">ip</field>
             <field name="description">Bilder, produkttexter, varumärken. Använd inte andras bilder utan tillstånd.</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_vml" model="bpm.law.package.line">
@@ -148,6 +161,7 @@
             <field name="category">ip</field>
             <field name="description">Skydd för varumärken, firmatecken. Viktigt för eget varumärke/domännamn.</field>
             <field name="sequence">75</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Logistics -->
@@ -158,6 +172,7 @@
             <field name="category">transport</field>
             <field name="description">Riskövergång vid transport. Vem ansvarar om paketet försvinner? Försäkring.</field>
             <field name="sequence">80</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Environmental (packaging) -->
@@ -168,6 +183,7 @@
             <field name="category">environmental</field>
             <field name="description">Producentansvar för förpackningar. Alla som säljer förpackade varor omfattas.</field>
             <field name="sequence">85</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Accessibility -->
@@ -179,6 +195,7 @@
             <field name="description">Webbtillgänglighet (WCAG). Gäller från juni 2025 för e-handel.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Core -->
@@ -189,6 +206,7 @@
             <field name="category">corporate</field>
             <field name="sequence">100</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_bfl" model="bpm.law.package.line">
@@ -197,6 +215,7 @@
             <field name="sfs_number">1999:1078</field>
             <field name="category">accounting</field>
             <field name="sequence">110</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="web_ml" model="bpm.law.package.line">
@@ -206,6 +225,7 @@
             <field name="category">tax</field>
             <field name="description">MOSS/OSS för EU-försäljning, momsregistrering i andra EU-länder.</field>
             <field name="sequence">120</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="webshop_afs_2023_12" model="bpm.law.package.line">
@@ -217,6 +237,7 @@
             <field name="description">4 kap. 3 §: arbetsgivaren ska se till att det finns rutiner för att alla arbetstagare kan utrymma arbetsplatsen, och att utrymningsövningar genomförs så att kunskapen är aktuell. 4 kap. om utrymning, larm och brandskydd.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="webshop_lso" model="bpm.law.package.line">
@@ -228,6 +249,7 @@
             <field name="description">2 kap. 2 §: fastighetsägare och verksamhetsutövare ska bedriva systematiskt brandskyddsarbete (SBA) och dokumentera det. Krav på utrymningsorganisation och brandskyddsorganisation.</field>
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="webshop_arl" model="bpm.law.package.line">
@@ -240,6 +262,7 @@
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
             <field name="size_threshold">250_employees</field>
+            <field name="size_category">large</field>
         </record>
 
     </data>

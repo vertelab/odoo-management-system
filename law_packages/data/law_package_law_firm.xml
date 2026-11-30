@@ -21,6 +21,7 @@
             <field name="category">other</field>
             <field name="description">Grundläggande processrätt. Advokaters roll i domstol, rättegångsombud.</field>
             <field name="sequence">10</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_advokat" model="bpm.law.package.line">
@@ -31,6 +32,7 @@
             <field name="category">other</field>
             <field name="description">Etiska regler för advokater: oberoende, lojalitet, diskretion, intressekonflikter.</field>
             <field name="sequence">15</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Money Laundering -->
@@ -42,6 +44,7 @@
             <field name="category">other</field>
             <field name="description">Kundkännedom, riskbedömning, rapporteringsplikt. Särskilt viktigt för advokatbyråer.</field>
             <field name="sequence">20</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_penningtvatt_f" model="bpm.law.package.line">
@@ -51,6 +54,7 @@
             <field name="department">Finansdepartementet</field>
             <field name="category">other</field>
             <field name="sequence">25</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- GDPR — extra important for law firms -->
@@ -63,6 +67,7 @@
             <field name="sequence">30</field>
             <field name="size_threshold">250_emp_40m</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Client money -->
@@ -73,6 +78,7 @@
             <field name="category">accounting</field>
             <field name="description">Särskilda regler för hantering av klientmedel, separata klientmedelskonton.</field>
             <field name="sequence">35</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Dispute resolution -->
@@ -83,6 +89,7 @@
             <field name="department">Justitiedepartementet</field>
             <field name="category">other</field>
             <field name="sequence">40</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Insurance -->
@@ -94,6 +101,7 @@
             <field name="category">other</field>
             <field name="description">Skadeståndsansvar. Advokaters ansvarsförsäkring.</field>
             <field name="sequence">45</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Legal aid -->
@@ -104,6 +112,7 @@
             <field name="department">Justitiedepartementet</field>
             <field name="category">other</field>
             <field name="sequence">50</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Consumer -->
@@ -114,6 +123,7 @@
             <field name="category">marketing</field>
             <field name="description">Regler vid rådgivning till konsumenter.</field>
             <field name="sequence">55</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Core business laws -->
@@ -124,6 +134,7 @@
             <field name="category">corporate</field>
             <field name="sequence">60</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_bfl_adv" model="bpm.law.package.line">
@@ -132,6 +143,7 @@
             <field name="sfs_number">1999:1078</field>
             <field name="category">accounting</field>
             <field name="sequence">65</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_ml_adv" model="bpm.law.package.line">
@@ -140,6 +152,7 @@
             <field name="sfs_number">2023:200</field>
             <field name="category">tax</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_aml_adv" model="bpm.law.package.line">
@@ -149,7 +162,8 @@
             <field name="category">employment</field>
             <field name="sequence">75</field>
             <field name="min_employees">1</field>
-            <field name="size_threshold">5_employees</field>
+            <field name="size_threshold">50_employees</field>
+            <field name="size_category">medium</field>
         </record>
 
         <record id="law_las_adv" model="bpm.law.package.line">
@@ -159,6 +173,8 @@
             <field name="category">employment</field>
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="law_disk_adv" model="bpm.law.package.line">
@@ -167,6 +183,8 @@
             <field name="sfs_number">2008:567</field>
             <field name="category">employment</field>
             <field name="sequence">85</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="law_firm_afs_2023_12" model="bpm.law.package.line">
@@ -178,6 +196,7 @@
             <field name="description">4 kap. 3 §: arbetsgivaren ska se till att det finns rutiner för att alla arbetstagare kan utrymma arbetsplatsen, och att utrymningsövningar genomförs så att kunskapen är aktuell. 4 kap. om utrymning, larm och brandskydd.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_firm_lso" model="bpm.law.package.line">
@@ -189,6 +208,7 @@
             <field name="description">2 kap. 2 §: fastighetsägare och verksamhetsutövare ska bedriva systematiskt brandskyddsarbete (SBA) och dokumentera det. Krav på utrymningsorganisation och brandskyddsorganisation.</field>
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_firm_arl" model="bpm.law.package.line">
@@ -201,6 +221,7 @@
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
             <field name="size_threshold">250_employees</field>
+            <field name="size_category">large</field>
         </record>
 
         <!-- ── Uppdrag mot offentlig sektor ──────────────────────
@@ -217,6 +238,7 @@
             <field name="description">21 kap. 16 §: sekretess i ärende om inträde i Advokatsamfundet, disciplinärt ingripande eller uteslutning — och i ärende enligt 7 a kap. penningtvättslagen. Gäller även vid uppdrag åt myndighet och vid begäran om utlämnande av allmän handling. Sekretessen gäller i högst femtio år för allmän handling.</field>
             <field name="sequence">100</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="law_firm_fl" model="bpm.law.package.line">
@@ -228,6 +250,7 @@
             <field name="description">Handläggning av ärenden hos myndighet: utredningsplikt, partsinsyn, motivering, överklagande. Relevant när byrån företräder klient i förvaltningsärende och när byrån själv är part, t.ex. i tillsynsärende från Advokatsamfundet eller Finansinspektionen.</field>
             <field name="sequence">105</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
     </data>

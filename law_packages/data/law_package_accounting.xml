@@ -25,6 +25,7 @@
             <field name="description">2 kap. 4 §: redovisningskonsulter och revisionsverksamhet är verksamhetsutövare. Kräver kundkännedom, riskbedömning, övervakning och rapportering till Finanspolisen. Personligt ansvar för den som åsidosätter — sanktionsavgift från Finansinspektionen.</field>
             <field name="sequence">10</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_ptf" model="bpm.law.package.line">
@@ -36,6 +37,7 @@
             <field name="description">Verkställighet: identitetskontroll, dokumentation, bevarandetid.</field>
             <field name="sequence">15</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -51,6 +53,7 @@
             <field name="description">2 kap. 1 §: löpande bokföring, verifikationer, arkivering i 7 år. 6 kap.: räkenskapsavslut. Byrån ansvarar för att klientens bokföring uppfyller lagen — inte bara att den är gjord.</field>
             <field name="sequence">20</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_arl" model="bpm.law.package.line">
@@ -62,6 +65,8 @@
             <field name="description">Upprättande av årsredovisning, förvaltningsberättelse, noter. 6:10 hållbarhetsrapport vid 250+ anställda. 9:1 revisionsplikt.</field>
             <field name="sequence">25</field>
             <field name="min_employees">1</field>
+            <field name="size_category">large</field>
+            <field name="size_threshold">250_employees</field>
         </record>
 
         <record id="acc_rl" model="bpm.law.package.line">
@@ -72,6 +77,7 @@
             <field name="category">accounting</field>
             <field name="description">Om byrån även utför revision: auktorisation, oberoende, god revisorssed. Revisor får inte samtidigt vara rådgivare i samma klient — jävsregler.</field>
             <field name="sequence">30</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -87,6 +93,7 @@
             <field name="description">Deklaration, omprövning, överklagande. 3 kap.: deklarationsombud och behörighet. 49 kap.: skattetillägg. Byrån som ombud har eget ansvar för lämnade uppgifter.</field>
             <field name="sequence">40</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_sff" model="bpm.law.package.line">
@@ -97,6 +104,7 @@
             <field name="category">tax</field>
             <field name="description">Blanketter, elektronisk överföring, ombudsregistrering.</field>
             <field name="sequence">45</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_ml" model="bpm.law.package.line">
@@ -107,6 +115,7 @@
             <field name="category">tax</field>
             <field name="description">Momsdeklaration, avdragsrätt, omvänd skattskyldighet, EU-handel. Byrån redovisar klientens moms — fel här är klientens risk men byråns rykte.</field>
             <field name="sequence">50</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_il" model="bpm.law.package.line">
@@ -117,6 +126,7 @@
             <field name="category">tax</field>
             <field name="description">Inkomstslagen, avskrivningar, periodiseringsfond, 3:12-reglerna för fåmansbolag.</field>
             <field name="sequence">55</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -132,6 +142,7 @@
             <field name="description">Byrån är personuppgiftsbiträde åt klienten — biträdesavtal krävs. Egna anställdas uppgifter är byråns eget ansvar som personuppgiftsansvarig.</field>
             <field name="sequence">60</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_osl" model="bpm.law.package.line">
@@ -142,6 +153,7 @@
             <field name="category">data</field>
             <field name="description">Relevant vid uppdrag åt offentlig sektor och vid utlämnande till myndighet.</field>
             <field name="sequence">65</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_fhl" model="bpm.law.package.line">
@@ -152,6 +164,7 @@
             <field name="category">ip</field>
             <field name="description">Klientens affärshemligheter — byrån får inte röja eller utnyttja dem.</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -166,6 +179,7 @@
             <field name="category">corporate</field>
             <field name="description">Uppdragsavtalet, fullmakt att företräda klienten mot Skatteverket och Bolagsverket.</field>
             <field name="sequence">80</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_ktjl" model="bpm.law.package.line">
@@ -176,6 +190,7 @@
             <field name="category">marketing</field>
             <field name="description">Gäller uppdrag åt konsument — privatpersoners deklaration och bokföring. Fel i tjänsten, prisavdrag, skadestånd.</field>
             <field name="sequence">85</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_mfl" model="bpm.law.package.line">
@@ -186,6 +201,7 @@
             <field name="category">marketing</field>
             <field name="description">Byråns egen marknadsföring: god marknadsföringssed, vilseledande, jämförelser.</field>
             <field name="sequence">90</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_pil" model="bpm.law.package.line">
@@ -196,6 +212,7 @@
             <field name="category">marketing</field>
             <field name="description">Prisuppgifter i marknadsföring mot konsument.</field>
             <field name="sequence">95</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_upl" model="bpm.law.package.line">
@@ -206,6 +223,7 @@
             <field name="category">ip</field>
             <field name="description">Programvarulicenser, mallar, kalkylmodeller. Byråns egna arbetsmetoder är ofta upphovsrättsligt skyddade.</field>
             <field name="sequence">100</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -221,6 +239,7 @@
             <field name="description">Byråns egen bolagsform — och de bolagsrättsliga frågor byrån hanterar åt klienter: bolagsstämma, styrelse, likvidation.</field>
             <field name="sequence">110</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_aml" model="bpm.law.package.line">
@@ -232,6 +251,8 @@
             <field name="description">6 kap. 2 §: skyddsombud vid 5 anställda. 6 kap. 8 §: arbetsmiljökommitté vid 50. Kontorsarbete — AFS 2023:12 om bildskärmsarbete.</field>
             <field name="sequence">115</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="acc_afs_2023_1" model="bpm.law.package.line">
@@ -243,6 +264,8 @@
             <field name="description">Ersätter AFS 2001:1. SAM: undersöka, riskbedöma, åtgärda, följa upp.</field>
             <field name="sequence">120</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">5_employees</field>
         </record>
 
         <record id="acc_afs_2023_12" model="bpm.law.package.line">
@@ -254,6 +277,7 @@
             <field name="description">Bildskärmsarbete, ergonomi, inomhusmiljö — kärnan för en kontorsbyrå.</field>
             <field name="sequence">125</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="acc_las" model="bpm.law.package.line">
@@ -264,6 +288,8 @@
             <field name="category">employment</field>
             <field name="sequence">130</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="acc_atl" model="bpm.law.package.line">
@@ -275,6 +301,8 @@
             <field name="description">Särskilt känsligt vid deklarationstider — övertid och dygnsvila.</field>
             <field name="sequence">135</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="acc_seml" model="bpm.law.package.line">
@@ -285,6 +313,8 @@
             <field name="category">employment</field>
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="acc_diskr" model="bpm.law.package.line">
@@ -294,6 +324,8 @@
             <field name="department">Arbetsmarknadsdepartementet</field>
             <field name="category">employment</field>
             <field name="sequence">145</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="acc_lso" model="bpm.law.package.line">
@@ -305,6 +337,7 @@
             <field name="description">2 kap. 2 §: släckutrustning och förebyggande brandskydd i kontorslokalen.</field>
             <field name="sequence">150</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
     </data>

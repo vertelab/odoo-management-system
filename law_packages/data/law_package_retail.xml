@@ -21,6 +21,7 @@
             <field name="category">marketing</field>
             <field name="description">Central lag för all butiksförsäljning. Reklamation, garanti, 3 års reklamationsrätt.</field>
             <field name="sequence">10</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_prisinform" model="bpm.law.package.line">
@@ -31,6 +32,7 @@
             <field name="category">marketing</field>
             <field name="description">Krav på tydlig prismärkning, jämförpris, pris per enhet.</field>
             <field name="sequence">20</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_mfl" model="bpm.law.package.line">
@@ -41,6 +43,7 @@
             <field name="category">marketing</field>
             <field name="description">Rea-märkning, vilseledande marknadsföring, lockvaror. Realtid före reapris.</field>
             <field name="sequence">25</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Distance selling -->
@@ -52,6 +55,7 @@
             <field name="category">marketing</field>
             <field name="description">Ångerrätt 14 dagar vid distansförsäljning, informationskrav före köp.</field>
             <field name="sequence">30</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Product Safety -->
@@ -61,6 +65,7 @@
             <field name="sfs_number">2004:451</field>
             <field name="category">product</field>
             <field name="sequence">40</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_prodans" model="bpm.law.package.line">
@@ -69,6 +74,7 @@
             <field name="sfs_number">1992:18</field>
             <field name="category">product</field>
             <field name="sequence">45</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_ce" model="bpm.law.package.line">
@@ -78,6 +84,7 @@
             <field name="category">product</field>
             <field name="description">Importerade varor måste ha CE-märkning. Importör = ansvarig.</field>
             <field name="sequence">47</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Chemicals (for stores selling chemicals, paint, etc.) -->
@@ -87,6 +94,7 @@
             <field name="sfs_number">EG 1907/2006</field>
             <field name="category">product</field>
             <field name="sequence">50</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Premises -->
@@ -97,6 +105,7 @@
             <field name="category">premises</field>
             <field name="sequence">60</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_lso" model="bpm.law.package.line">
@@ -108,6 +117,7 @@
             <field name="sequence">65</field>
             <field name="size_threshold">50_employees</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Opening hours -->
@@ -118,6 +128,7 @@
             <field name="department">Finansdepartementet</field>
             <field name="category">other</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Cash register -->
@@ -129,6 +140,7 @@
             <field name="category">tax</field>
             <field name="description">Certifierat kassaregister, kontrollenhet, kvitto vid kontantförsäljning.</field>
             <field name="sequence">80</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Employment -->
@@ -138,8 +150,9 @@
             <field name="sfs_number">1977:1160</field>
             <field name="category">employment</field>
             <field name="sequence">90</field>
-            <field name="size_threshold">5_employees</field>
+            <field name="size_threshold">50_employees</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
         </record>
 
         <record id="retail_las" model="bpm.law.package.line">
@@ -149,6 +162,8 @@
             <field name="category">employment</field>
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="retail_arbetstid" model="bpm.law.package.line">
@@ -159,6 +174,8 @@
             <field name="description">Regler för öppettider, kvälls-/helgarbete.</field>
             <field name="sequence">97</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <!-- Core -->
@@ -169,6 +186,7 @@
             <field name="category">corporate</field>
             <field name="sequence">100</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_bfl" model="bpm.law.package.line">
@@ -177,6 +195,7 @@
             <field name="sfs_number">1999:1078</field>
             <field name="category">accounting</field>
             <field name="sequence">110</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_ml" model="bpm.law.package.line">
@@ -185,6 +204,7 @@
             <field name="sfs_number">2023:200</field>
             <field name="category">tax</field>
             <field name="sequence">120</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_gdpr" model="bpm.law.package.line">
@@ -195,6 +215,7 @@
             <field name="description">Kundregister, kundklubbar, butikskameror = personuppgiftsbehandling.</field>
             <field name="sequence">130</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_kamerab" model="bpm.law.package.line">
@@ -205,6 +226,7 @@
             <field name="category">data</field>
             <field name="description">Tillstånd för butikskameror, skyltning, gallring.</field>
             <field name="sequence">135</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_afs_2023_12" model="bpm.law.package.line">
@@ -216,6 +238,7 @@
             <field name="description">4 kap. 3 §: arbetsgivaren ska se till att det finns rutiner för att alla arbetstagare kan utrymma arbetsplatsen, och att utrymningsövningar genomförs så att kunskapen är aktuell. 4 kap. om utrymning, larm och brandskydd.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="retail_arl" model="bpm.law.package.line">
@@ -228,6 +251,7 @@
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
             <field name="size_threshold">250_employees</field>
+            <field name="size_category">large</field>
         </record>
 
     </data>

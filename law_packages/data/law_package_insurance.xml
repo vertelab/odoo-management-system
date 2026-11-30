@@ -25,6 +25,7 @@
             <field name="description">HUVUDLAGEN. Ersatte lag (2005:405) om försäkringsförmedling den 1 oktober 2018. 2 kap. 1 §: tillstånd av Finansinspektionen krävs. 2 kap. 2 §: tillstånd för alla slag, bara liv eller bara sak. 2 kap. 3 §: registrering hos Bolagsverket inom 6 månader — annars upphör tillståndet. 2 kap. 7-8 §: krav på kunskap, kompetens, fortbildning och ansvarsförsäkring. 5 kap.: informationskrav och prövning av kundens krav och behov. 6 kap.: försäkringsbaserade investeringsprodukter. 7 kap.: tjänstepensionsförsäkring.</field>
             <field name="sequence">10</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_ff" model="bpm.law.package.line">
@@ -36,6 +37,7 @@
             <field name="description">Kompletterande bestämmelser om tillståndsprövning och registrering.</field>
             <field name="sequence">15</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_frl" model="bpm.law.package.line">
@@ -47,6 +49,7 @@
             <field name="description">2 kap. 11-13 §: försäkringsklasserna som tillståndet enligt 2018:1219 2 kap. 2 § begränsas till. Byrån behöver kunna klassen för att veta vad den får förmedla.</field>
             <field name="sequence">20</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -62,6 +65,7 @@
             <field name="description">Krävs om byrån ger investeringsrådgivning om värdepapper eller fonder utöver försäkringsprodukter. Tillstånd, lämplighetsprövning, intressekonflikter, bästa utförande.</field>
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_vpf" model="bpm.law.package.line">
@@ -73,6 +77,7 @@
             <field name="description">Vid förmedling av fondförsäkring och fondsparande.</field>
             <field name="sequence">35</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -88,6 +93,7 @@
             <field name="description">Försäkringsförmedlare som distribuerar livförsäkring är verksamhetsutövare. Kundkännedom, riskbedömning, rapportering till Finanspolisen. Sanktionsavgift från Finansinspektionen.</field>
             <field name="sequence">40</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_ptf" model="bpm.law.package.line">
@@ -99,6 +105,7 @@
             <field name="description">Verkställighet: identitetskontroll, dokumentation, bevarandetid.</field>
             <field name="sequence">45</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -114,6 +121,7 @@
             <field name="description">Försäkringsavtalets ingående, upplysningsplikt, premie, skadereglering. Byrån måste kunna lagen för att förklara vad kunden köper.</field>
             <field name="sequence">50</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_dal" model="bpm.law.package.line">
@@ -124,6 +132,7 @@
             <field name="category">marketing</field>
             <field name="description">Ångerrätt vid telefon- och hemförsäljning av försäkring. 2018:1219 5 kap. hänvisar hit.</field>
             <field name="sequence">55</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_avtal" model="bpm.law.package.line">
@@ -134,6 +143,7 @@
             <field name="category">corporate</field>
             <field name="description">Uppdragsavtal, fullmakt att teckna försäkring för kundens räkning. 3 kap. 7 §: oskäligt avtalsvillkor.</field>
             <field name="sequence">60</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_ktjl" model="bpm.law.package.line">
@@ -144,6 +154,7 @@
             <field name="category">marketing</field>
             <field name="description">Rådgivningsuppdraget åt konsument — fel i rådgivningen, skadestånd.</field>
             <field name="sequence">65</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -158,6 +169,7 @@
             <field name="category">marketing</field>
             <field name="description">God marknadsföringssed, vilseledande, jämförande reklam. Finansinspektionen och Konsumentverket övervakar.</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_pil" model="bpm.law.package.line">
@@ -168,6 +180,7 @@
             <field name="category">marketing</field>
             <field name="description">Prisuppgifter mot konsument — premie och avgift.</field>
             <field name="sequence">75</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_gdpr" model="bpm.law.package.line">
@@ -179,6 +192,7 @@
             <field name="description">Hälsouppgifter vid liv- och sjukförsäkring är känsliga personuppgifter (art. 9). Kräver uttryckligt samtycke eller annan särskild grund.</field>
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_fhl" model="bpm.law.package.line">
@@ -189,6 +203,7 @@
             <field name="category">ip</field>
             <field name="description">Klientens ekonomiska förhållanden och försäkringslösningar.</field>
             <field name="sequence">85</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -203,6 +218,7 @@
             <field name="category">corporate</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_bfl" model="bpm.law.package.line">
@@ -213,6 +229,7 @@
             <field name="category">accounting</field>
             <field name="description">Provisionsintäkter, klientmedel — viktigt att hålla isär eget och kundens.</field>
             <field name="sequence">95</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_arl" model="bpm.law.package.line">
@@ -223,6 +240,8 @@
             <field name="category">accounting</field>
             <field name="sequence">100</field>
             <field name="min_employees">1</field>
+            <field name="size_category">large</field>
+            <field name="size_threshold">250_employees</field>
         </record>
 
         <record id="ins_ml" model="bpm.law.package.line">
@@ -233,6 +252,7 @@
             <field name="category">tax</field>
             <field name="description">Försäkringsförmedling är momsfri finansieringstjänst (3 kap. 9 §) — men rådgivning som inte är förmedling kan vara momspliktig. Gränsdragningen är en vanlig fälla.</field>
             <field name="sequence">105</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_il" model="bpm.law.package.line">
@@ -243,6 +263,7 @@
             <field name="category">tax</field>
             <field name="description">Kundens skattesituation vid pensionsrådgivning, 3:12, avdragsrätt för pensionssparande.</field>
             <field name="sequence">110</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_sfl" model="bpm.law.package.line">
@@ -253,6 +274,7 @@
             <field name="category">tax</field>
             <field name="sequence">115</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_aml" model="bpm.law.package.line">
@@ -264,6 +286,8 @@
             <field name="description">6 kap. 2 §: skyddsombud vid 5 anställda. 6 kap. 8 §: arbetsmiljökommitté vid 50.</field>
             <field name="sequence">120</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="ins_afs_2023_1" model="bpm.law.package.line">
@@ -274,6 +298,8 @@
             <field name="category">employment</field>
             <field name="sequence">125</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">5_employees</field>
         </record>
 
         <record id="ins_afs_2023_12" model="bpm.law.package.line">
@@ -285,6 +311,7 @@
             <field name="description">Bildskärmsarbete, ergonomi — kontorsmiljö.</field>
             <field name="sequence">130</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="ins_las" model="bpm.law.package.line">
@@ -295,6 +322,8 @@
             <field name="category">employment</field>
             <field name="sequence">135</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="ins_diskr" model="bpm.law.package.line">
@@ -304,6 +333,8 @@
             <field name="department">Arbetsmarknadsdepartementet</field>
             <field name="category">employment</field>
             <field name="sequence">140</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
     </data>

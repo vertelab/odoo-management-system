@@ -25,6 +25,8 @@
             <field name="description">3 kap. 6 §: byggherren ska utse lämplig Bas-P och Bas-U. 3 kap. 7 §: byggherreansvaret. 6 kap. 2 §: skyddsombud vid 5 anställda. 6 kap. 8 §: arbetsmiljökommitté vid 50 anställda.</field>
             <field name="sequence">10</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="const_amf" model="bpm.law.package.line">
@@ -35,6 +37,8 @@
             <field name="category">employment</field>
             <field name="description">Anmälan av byggarbetsplats till Arbetsmiljöverket (förhandsanmälan), samordningsansvar på gemensamt arbetsställe.</field>
             <field name="sequence">15</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <!-- AFS — myndighetsföreskrifter, hämtas inte från Riksdagen.
@@ -51,6 +55,7 @@
             <field name="description">Ersätter AFS 1999:3 från 2025-01-01. 2 kap. 9-11 §: byggherren utser Bas-P och Bas-U och ska kunna STYRKA deras kvalifikationer. 2 kap. 10 §: Bas-P utses så snart projekteringen påbörjats. 3 kap.: Bas-P:s plikter. 4 kap.: Bas-U:s plikter. 11 kap.: arbetsmiljöplanen — krävs vid fall 2 m eller mer, och vid förhandsanmälan (>30 arbetsdagar och >20 personer, eller >500 persondagar).</field>
             <field name="sequence">20</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_afs_2023_13" model="bpm.law.package.line">
@@ -62,6 +67,7 @@
             <field name="description">Tog över utförandereglerna från AFS 1999:3. 60-69 §: fall till lägre nivå, skyddsräcken minst 1 m med fotlist, mellan- och överledare. 70 §: SANKTIONSAVGIFT 40 000-400 000 kr vid fallrisk 2 m eller mer utan fallskydd — 75 300 kr vid 50 sysselsatta. 87-92 §: schaktning. 93-95 §: lyft. 96-99 §: rivning. 100-107 §: passerande fordonstrafik.</field>
             <field name="sequence">25</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_afs_2023_1" model="bpm.law.package.line">
@@ -73,6 +79,8 @@
             <field name="description">Ersätter AFS 2001:1. SAM: undersöka, riskbedöma, åtgärda, följa upp. Skriftlig policy, rutiner, fördelning av arbetsmiljöuppgifter.</field>
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">5_employees</field>
         </record>
 
         <record id="const_afs_2023_10" model="bpm.law.package.line">
@@ -84,6 +92,7 @@
             <field name="description">Kemiska risker, buller, vibrationer, ergonomi, biologiska risker.</field>
             <field name="sequence">35</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_afs_2023_11" model="bpm.law.package.line">
@@ -95,6 +104,7 @@
             <field name="description">Ställningar, lyftanordningar, personligt fallskydd. Kapitlet om ställningar styr skyddsräcken på ställningar (jfr AFS 2023:13 60 §).</field>
             <field name="sequence">40</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_afs_2023_12" model="bpm.law.package.line">
@@ -106,6 +116,7 @@
             <field name="description">Personalutrymmen, omklädningsrum, utrymning. AFS 2023:3 4 kap. 11 § hänvisar hit om skilda omklädningsrum för män och kvinnor.</field>
             <field name="sequence">45</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -121,6 +132,7 @@
             <field name="description">Bygglov, startbesked, slutbesked, kontrollplan. OBS: 1987:10 är den UPPHÄVDA PBL — gällande är 2010:900.</field>
             <field name="sequence">60</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_pbf" model="bpm.law.package.line">
@@ -131,6 +143,7 @@
             <field name="category">premises</field>
             <field name="description">Kompletterar PBL: bygglovsplikt, tekniska egenskapskrav, kontroll.</field>
             <field name="sequence">65</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_energi" model="bpm.law.package.line">
@@ -141,6 +154,7 @@
             <field name="category">premises</field>
             <field name="description">Energideklaration vid nybyggnad, försäljning och uthyrning.</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -156,6 +170,7 @@
             <field name="description">Anmälan till Arbetsmiljöverket, dokumentation av villkor, ID06. Största regelefterlevnadsrisken i bygg med UE-kedjor från andra EU-länder.</field>
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_utstationering_f" model="bpm.law.package.line">
@@ -166,6 +181,7 @@
             <field name="category">employment</field>
             <field name="description">Verkställighet: anmälan, kontaktperson, dokumentation.</field>
             <field name="sequence">85</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_lou" model="bpm.law.package.line">
@@ -176,6 +192,7 @@
             <field name="category">other</field>
             <field name="description">Gäller vid offentlig beställare. Särskilda regler om byggentreprenad, UE-kedja och uteslutningsgrunder.</field>
             <field name="sequence">90</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_lok" model="bpm.law.package.line">
@@ -186,6 +203,7 @@
             <field name="category">other</field>
             <field name="description">Vid koncessioner, t.ex. drift av anläggning under eget ansvar.</field>
             <field name="sequence">95</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -200,6 +218,7 @@
             <field name="category">marketing</field>
             <field name="description">Gäller alla konsumentuppdrag, inklusive bostadsrenovering. Fel, reklamation, prisavdrag, hävning.</field>
             <field name="sequence">100</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_fardigstallande" model="bpm.law.package.line">
@@ -210,6 +229,7 @@
             <field name="category">marketing</field>
             <field name="description">Skydd för konsument vid entreprenörens konkurs. Krävs för konsumentuppdrag över tröskelvärdet.</field>
             <field name="sequence">105</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_kkl" model="bpm.law.package.line">
@@ -220,6 +240,7 @@
             <field name="category">marketing</field>
             <field name="description">Vid försäljning av byggvaror till konsument.</field>
             <field name="sequence">110</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -235,6 +256,7 @@
             <field name="description">2 kap. 2 §: släckutrustning och förebyggande arbete. 2 kap. 1 §: varningsplikt. Kommunal tillsyn enligt 5 kap.</field>
             <field name="sequence">120</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_brandfarligt" model="bpm.law.package.line">
@@ -246,6 +268,7 @@
             <field name="description">Heta arbeten (svets, lödning, skärning) kräver tillstånd och brandvakt. Ett av de vanligaste tillbuden på byggarbetsplatser.</field>
             <field name="sequence">125</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_elsakerhet" model="bpm.law.package.line">
@@ -256,6 +279,7 @@
             <field name="category">safety</field>
             <field name="description">Elinstallationer på bygget, behörighetskrav, tillfällig el.</field>
             <field name="sequence">130</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_farligt_gods" model="bpm.law.package.line">
@@ -266,6 +290,7 @@
             <field name="category">safety</field>
             <field name="description">ADR-S. Gasol, diesel, sprängämnen, färg på bygget.</field>
             <field name="sequence">135</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -281,6 +306,7 @@
             <field name="description">Masshantering, buller, förorenad mark, anmälan om miljöfarlig verksamhet.</field>
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_miljofarlig" model="bpm.law.package.line">
@@ -291,6 +317,7 @@
             <field name="category">environmental</field>
             <field name="description">A/B/C-verksamhet. Anmälan till kommunen innan drift.</field>
             <field name="sequence">145</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_egenkontroll" model="bpm.law.package.line">
@@ -301,6 +328,7 @@
             <field name="category">environmental</field>
             <field name="description">Dokumenterad egenkontroll för miljöfarlig verksamhet.</field>
             <field name="sequence">150</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_avfall" model="bpm.law.package.line">
@@ -311,6 +339,7 @@
             <field name="category">environmental</field>
             <field name="description">Bygg- och rivningsavfall: sorteringsplikt, farligt avfall, spårbarhet.</field>
             <field name="sequence">155</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -326,6 +355,8 @@
             <field name="description">Övertid, dygnsvila, veckovila. Särskilt känsligt i bygg där tidplanen styr.</field>
             <field name="sequence">160</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="const_las" model="bpm.law.package.line">
@@ -337,6 +368,8 @@
             <field name="description">Visstidsanställning, turordning, uppsägning. Vanligt med projektanställningar i bygg.</field>
             <field name="sequence">165</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="const_seml" model="bpm.law.package.line">
@@ -348,6 +381,8 @@
             <field name="description">Semester, semesterlön, förläggning. Bygg har ofta kollektivavtalade avvikelser.</field>
             <field name="sequence">170</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="const_diskr" model="bpm.law.package.line">
@@ -358,6 +393,8 @@
             <field name="category">employment</field>
             <field name="description">Aktiva åtgärder, lönekartläggning, rekrytering.</field>
             <field name="sequence">175</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -372,6 +409,7 @@
             <field name="category">premises</field>
             <field name="description">3 kap. 1 §: tillstånd att ta offentlig plats i anspråk (etablering, byggställning på gata). 3 kap. 3 §: halka och istappar.</field>
             <field name="sequence">180</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_kamera" model="bpm.law.package.line">
@@ -382,6 +420,7 @@
             <field name="category">data</field>
             <field name="description">Kamera på byggarbetsplats kräver tillstånd eller undantag.</field>
             <field name="sequence">185</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_rorledning" model="bpm.law.package.line">
@@ -392,6 +431,7 @@
             <field name="category">environmental</field>
             <field name="description">Vid anläggningsarbete med rörledningar.</field>
             <field name="sequence">190</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_abl" model="bpm.law.package.line">
@@ -402,6 +442,7 @@
             <field name="category">corporate</field>
             <field name="sequence">200</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_bfl" model="bpm.law.package.line">
@@ -412,6 +453,7 @@
             <field name="category">accounting</field>
             <field name="description">Pågående arbeten, projektredovisning, successiv vinstavräkning.</field>
             <field name="sequence">205</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_arl" model="bpm.law.package.line">
@@ -423,6 +465,8 @@
             <field name="description">6:10 hållbarhetsrapport vid 250+ anställda. 9:1 revisionsplikt vid minst två av: >3 anställda, >1,5 Mkr balans, >3 Mkr omsättning.</field>
             <field name="sequence">210</field>
             <field name="min_employees">1</field>
+            <field name="size_category">large</field>
+            <field name="size_threshold">250_employees</field>
         </record>
 
         <record id="const_ml" model="bpm.law.package.line">
@@ -433,6 +477,7 @@
             <field name="category">tax</field>
             <field name="description">OMVÄND BETALNINGSSKYLDIGHET för byggtjänster: fakturerar ni en svensk näringsidkare i byggsektorn ska ni INTE lägga på moms — köparen redovisar den. Vanligaste momsfällan i branschen.</field>
             <field name="sequence">215</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="const_gdpr" model="bpm.law.package.line">
@@ -443,6 +488,7 @@
             <field name="category">data</field>
             <field name="sequence">220</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
     </data>

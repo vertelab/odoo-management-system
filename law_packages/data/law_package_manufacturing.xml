@@ -21,6 +21,8 @@
             <field name="description">Central för all tillverkning. Krav på systematiskt arbetsmiljöarbete (SAM), skyddsombud, skyddskommitté.</field>
             <field name="sequence">10</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="mfg_amf" model="bpm.law.package.line">
@@ -32,6 +34,8 @@
             <field name="description">Kompletterande bestämmelser till AML, bemyndiganden för Arbetsmiljöverket.</field>
             <field name="sequence">15</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="mfg_arbetstid" model="bpm.law.package.line">
@@ -43,6 +47,8 @@
             <field name="description">Regler för arbetstid, nattarbete, jourtid, övertid — särskilt viktigt vid skiftarbete.</field>
             <field name="sequence">20</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="mfg_las" model="bpm.law.package.line">
@@ -54,6 +60,8 @@
             <field name="description">Anställningsskydd, turordningsregler vid uppsägning.</field>
             <field name="sequence">25</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <!-- Product Safety -->
@@ -65,6 +73,7 @@
             <field name="category">product</field>
             <field name="description">Krav på att varor och tjänster är säkra. Anmälningsplikt vid farliga produkter.</field>
             <field name="sequence">30</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_prodans" model="bpm.law.package.line">
@@ -75,6 +84,7 @@
             <field name="category">product</field>
             <field name="description">Strikt ansvar för skador orsakade av produkter med säkerhetsbrist.</field>
             <field name="sequence">35</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_ce" model="bpm.law.package.line">
@@ -85,6 +95,7 @@
             <field name="category">product</field>
             <field name="description">CE-märkning, maskinsäkerhet, tekniska krav på maskiner.</field>
             <field name="sequence">40</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Environmental -->
@@ -97,6 +108,7 @@
             <field name="description">Tillståndsplikt för miljöfarlig verksamhet, avfallshantering, kemikaliehantering.</field>
             <field name="sequence">50</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_mfb" model="bpm.law.package.line">
@@ -107,6 +119,7 @@
             <field name="category">environmental</field>
             <field name="description">Klassificering av verksamheter (A, B, C), anmälnings- och tillståndsplikt.</field>
             <field name="sequence">55</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_avfall" model="bpm.law.package.line">
@@ -117,6 +130,7 @@
             <field name="category">environmental</field>
             <field name="description">Hantering av avfall, farligt avfall, producentansvar.</field>
             <field name="sequence">60</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Chemicals -->
@@ -128,6 +142,7 @@
             <field name="category">product</field>
             <field name="description">Registrering, utvärdering, tillstånd och begränsning av kemikalier.</field>
             <field name="sequence">70</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_clp" model="bpm.law.package.line">
@@ -138,6 +153,7 @@
             <field name="category">product</field>
             <field name="description">Klassificering, märkning och förpackning av kemikalier.</field>
             <field name="sequence">75</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Safety -->
@@ -150,6 +166,7 @@
             <field name="description">Hantering av brandfarliga varor, tillstånd, föreståndare.</field>
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_el" model="bpm.law.package.line">
@@ -161,6 +178,7 @@
             <field name="description">Krav på elektrisk utrustning, elinstallationsarbete.</field>
             <field name="sequence">85</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Premises -->
@@ -173,6 +191,7 @@
             <field name="description">Bygglov, byggregler, ändrad användning av lokaler.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Transport -->
@@ -184,6 +203,7 @@
             <field name="category">transport</field>
             <field name="description">Regler för transport av farligt gods (ADR), klassificering, märkning.</field>
             <field name="sequence">100</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Also include core business laws -->
@@ -194,6 +214,7 @@
             <field name="category">corporate</field>
             <field name="sequence">110</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_bfl" model="bpm.law.package.line">
@@ -202,6 +223,7 @@
             <field name="sfs_number">1999:1078</field>
             <field name="category">accounting</field>
             <field name="sequence">120</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_ml" model="bpm.law.package.line">
@@ -210,6 +232,7 @@
             <field name="sfs_number">2023:200</field>
             <field name="category">tax</field>
             <field name="sequence">130</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="mfg_gdpr" model="bpm.law.package.line">
@@ -219,6 +242,7 @@
             <field name="category">data</field>
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="manufacturing_afs_2023_12" model="bpm.law.package.line">
@@ -230,6 +254,7 @@
             <field name="description">4 kap. 3 §: arbetsgivaren ska se till att det finns rutiner för att alla arbetstagare kan utrymma arbetsplatsen, och att utrymningsövningar genomförs så att kunskapen är aktuell. 4 kap. om utrymning, larm och brandskydd.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="manufacturing_lso" model="bpm.law.package.line">
@@ -241,6 +266,7 @@
             <field name="description">2 kap. 2 §: fastighetsägare och verksamhetsutövare ska bedriva systematiskt brandskyddsarbete (SBA) och dokumentera det. Krav på utrymningsorganisation och brandskyddsorganisation.</field>
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="manufacturing_arl" model="bpm.law.package.line">
@@ -253,6 +279,7 @@
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
             <field name="size_threshold">250_employees</field>
+            <field name="size_category">large</field>
         </record>
 
     </data>

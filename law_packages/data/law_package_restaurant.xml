@@ -20,6 +20,7 @@
             <field name="category">food</field>
             <field name="description">Grundläggande livsmedelslagstiftning. Krav på säker mat, spårbarhet, egenkontroll.</field>
             <field name="sequence">10</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_lmf" model="bpm.law.package.line">
@@ -30,6 +31,7 @@
             <field name="category">food</field>
             <field name="description">Kompletterande bestämmelser, registrering av livsmedelsanläggning hos kommunen.</field>
             <field name="sequence">15</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_haccp" model="bpm.law.package.line">
@@ -40,6 +42,7 @@
             <field name="category">food</field>
             <field name="description">HACCP-principer, egenkontrollprogram, hygienkrav för livsmedelslokaler.</field>
             <field name="sequence">20</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_markning" model="bpm.law.package.line">
@@ -50,6 +53,7 @@
             <field name="category">food</field>
             <field name="description">Märkning av mat, allergener — de 14 allergenerna måste deklareras för gäster.</field>
             <field name="sequence">25</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_allergen" model="bpm.law.package.line">
@@ -60,6 +64,7 @@
             <field name="category">food</field>
             <field name="description">Skyldighet att informera om allergena ingredienser i mat som serveras.</field>
             <field name="sequence">30</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Alcohol -->
@@ -71,6 +76,7 @@
             <field name="category">alcohol</field>
             <field name="description">Serveringstillstånd, ansvarsfull alkoholservering, tillsyn, åldersgränser.</field>
             <field name="sequence">40</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_alkof" model="bpm.law.package.line">
@@ -81,6 +87,7 @@
             <field name="category">alcohol</field>
             <field name="description">Kompletterande bestämmelser om serveringstillstånd, avgifter.</field>
             <field name="sequence">45</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Tobacco -->
@@ -92,6 +99,7 @@
             <field name="category">alcohol</field>
             <field name="description">2 § 5: rökning förbjuden i restauranger och på andra serveringsställen. 6 §: rökrum får finnas — bara en mindre del av ytan, utan servering, och personalen får bara tillfälligtvis vistas där. 2 § 10: även vid entréer. Gäller även e-cigaretter (1 § 3).</field>
             <field name="sequence">50</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Lag (2019:373) om rökfria miljöer finns inte i Riksdagens
@@ -108,6 +116,8 @@
             <field name="category">employment</field>
             <field name="sequence">60</field>
             <field name="min_employees">1</field>
+            <field name="size_category">medium</field>
+            <field name="size_threshold">50_employees</field>
         </record>
 
         <record id="rest_las" model="bpm.law.package.line">
@@ -117,6 +127,8 @@
             <field name="category">employment</field>
             <field name="sequence">65</field>
             <field name="min_employees">1</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <record id="rest_disk" model="bpm.law.package.line">
@@ -125,6 +137,8 @@
             <field name="sfs_number">2008:567</field>
             <field name="category">employment</field>
             <field name="sequence">70</field>
+            <field name="size_category">small</field>
+            <field name="size_threshold">10_employees</field>
         </record>
 
         <!-- Premises & Environment -->
@@ -136,6 +150,7 @@
             <field name="description">Buller, avfall, fettavskiljare, ventilation — relevant för restaurangverksamhet.</field>
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_ordning" model="bpm.law.package.line">
@@ -146,6 +161,7 @@
             <field name="category">premises</field>
             <field name="description">Allmänna sammankomster, offentliga tillställningar, ordningsföreskrifter.</field>
             <field name="sequence">85</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_pbl" model="bpm.law.package.line">
@@ -156,6 +172,7 @@
             <field name="description">Bygglov för ombyggnad, ändrad användning av lokal till restaurang.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Consumer -->
@@ -167,6 +184,7 @@
             <field name="category">marketing</field>
             <field name="description">Krav på tydlig prisinformation, pris per enhet.</field>
             <field name="sequence">100</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_kkl" model="bpm.law.package.line">
@@ -177,6 +195,7 @@
             <field name="category">marketing</field>
             <field name="description">Regler för konsumentköp — take away, presentkort, catering.</field>
             <field name="sequence">105</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Safety -->
@@ -189,6 +208,7 @@
             <field name="description">Brandskydd, brandfarlig vara, sotning — särskilt viktigt i restaurangkök.</field>
             <field name="sequence">110</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_smittskydd" model="bpm.law.package.line">
@@ -199,6 +219,7 @@
             <field name="category">food</field>
             <field name="description">Anmälningsplikt för livsmedelsburna smittor, hygienkrav för personal.</field>
             <field name="sequence">115</field>
+            <field name="size_category">micro</field>
         </record>
 
         <!-- Core business laws -->
@@ -209,6 +230,7 @@
             <field name="category">corporate</field>
             <field name="sequence">120</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_bfl" model="bpm.law.package.line">
@@ -217,6 +239,7 @@
             <field name="sfs_number">1999:1078</field>
             <field name="category">accounting</field>
             <field name="sequence">125</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_ml" model="bpm.law.package.line">
@@ -226,6 +249,7 @@
             <field name="category">tax</field>
             <field name="description">Restaurangmoms 12%, alkoholmoms 25%. Viktigt med rätt momshantering.</field>
             <field name="sequence">130</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_gdpr" model="bpm.law.package.line">
@@ -235,6 +259,7 @@
             <field name="category">data</field>
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="rest_kassareg" model="bpm.law.package.line">
@@ -245,6 +270,7 @@
             <field name="category">tax</field>
             <field name="description">Krav på certifierat kassaregister för kontanthandel.</field>
             <field name="sequence">150</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="restaurant_afs_2023_12" model="bpm.law.package.line">
@@ -256,6 +282,7 @@
             <field name="description">4 kap. 3 §: arbetsgivaren ska se till att det finns rutiner för att alla arbetstagare kan utrymma arbetsplatsen, och att utrymningsövningar genomförs så att kunskapen är aktuell. 4 kap. om utrymning, larm och brandskydd.</field>
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
+            <field name="size_category">micro</field>
         </record>
 
         <record id="restaurant_arl" model="bpm.law.package.line">
@@ -268,6 +295,7 @@
             <field name="sequence">30</field>
             <field name="min_employees">1</field>
             <field name="size_threshold">250_employees</field>
+            <field name="size_category">large</field>
         </record>
 
     </data>
