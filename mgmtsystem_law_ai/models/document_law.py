@@ -69,6 +69,14 @@ class DocumentLaw(models.Model):
         string='AI Checked On',
         readonly=True,
     )
+    law_summary_company_id = fields.Many2one(
+        'res.company', string='Sammanfattning för',
+        readonly=True,
+        help='The company the summary was written for. A summary of what a '
+             'law means for a restaurant is not the summary for a '
+             'construction firm, so the answer is tied to the company that '
+             'asked.',
+    )
 
     # ── Coworker plumbing ───────────────────────────────────────────────
 
@@ -184,8 +192,37 @@ class DocumentLaw(models.Model):
             })
         return True
 
+    def _ai_company_context(self):
+        """What the company does, so the summary can be about that.
+
+        A law summary that does not know who is reading is a Wikipedia
+        article. The business type and the active law packages are the two
+        things that decide which parts of an act actually bite.
+        """
+        self.ensure_one()
+        company = self.env.company
+        parts = [_("Företag: %s", company.name)]
+
+        packages = self.env.get("bpm.law.package")
+        if packages is not None:
+            active = packages.search([
+                ("company_ids", "in", company.id),
+            ])
+            if active:
+                parts.append(_(
+                    "Verksamhet: %s",
+                    ", ".join(active.mapped("name")),
+                ))
+        return "\n".join(parts)
+
     def action_ai_summarise(self):
-        """Ask the coworker for a summary written for the reader."""
+        """Ask the coworker for a summary written for this company.
+
+        The summary is company-specific on purpose: what a law means for a
+        restaurant is not what it means for a construction firm. The answer
+        is stored with the company it was written for, so a reader can see
+        whose perspective they are getting.
+        """
         for law in self:
             text = law._ai_law_text()
             if not text:
@@ -195,10 +232,14 @@ class DocumentLaw(models.Model):
                 'mgmtsystem_law_ai.agent_law_summary',
                 _(
                     'Sammanfatta följande lag för en läsare som behöver veta '
-                    'vad den innebär i praktiken. Skriv i markdown med en '
-                    'kort ingress och punktlista över de viktigaste kraven. '
+                    'vad den innebär i praktiken FÖR DET HÄR FÖRETAGET. '
+                    'Skriv i markdown med en kort ingress och punktlista över '
+                    'de viktigaste kraven. Lyft särskilt det som träffar '
+                    'denna verksamhet; hoppa inte över krav som gäller alla, '
+                    'men prioritera det som är branschspecifikt. '
                     'Hitta inte på — står det inte i texten, skriv det inte.'
-                    '\n\nLag: %(title)s\n\n%(text)s',
+                    '\n\n%(context)s\n\nLag: %(title)s\n\n%(text)s',
+                    context=law._ai_company_context(),
                     title=law.rss_titel or '',
                     text=text[:20000],
                 ),
@@ -210,6 +251,7 @@ class DocumentLaw(models.Model):
             # Html field that the web client renders. Sanitise before storing.
             law.write({
                 'law_summary': html_sanitize(answer),
+                'law_summary_company_id': self.env.company.id,
                 'law_ai_checked_on': fields.Datetime.now(),
             })
         return True

@@ -27,6 +27,26 @@
             </xpath>
 
             <xpath expr="//notebook" position="inside">
+                <!-- Sammanfattningen har egen flik, inte inbäddad i AI-fliken:
+                     den är något man läser, inte något man administrerar.
+                     Relevansbedömningen hör till arbetsflödet och ligger kvar
+                     under AI. -->
+                <page string="Sammanfattning" name="summary">
+                    <div class="alert alert-info" role="alert"
+                         invisible="law_summary">
+                        Ingen sammanfattning ännu. Kör <b>Sammanfatta</b> i
+                        verktygsfältet — den skrivs för
+                        <field name="law_summary_company_id" readonly="1"
+                               nolabel="1" class="fw-bold oe_inline"/>.
+                    </div>
+                    <group invisible="not law_summary_company_id">
+                        <field name="law_summary_company_id"/>
+                        <field name="law_ai_checked_on"/>
+                    </group>
+                    <field name="law_summary" nolabel="1"
+                           placeholder="Kör Sammanfatta för att fylla i…"/>
+                </page>
+
                 <page string="AI" name="ai">
                     <group>
                         <group string="Relevans">
@@ -39,10 +59,6 @@
                     <group string="Motivering">
                         <field name="law_relevance_reason" nolabel="1"
                                placeholder="Kör Bedöm relevans för att fylla i…"/>
-                    </group>
-                    <group string="Sammanfattning">
-                        <field name="law_summary" nolabel="1"
-                               placeholder="Kör Sammanfatta för att fylla i…"/>
                     </group>
                 </page>
             </xpath>
