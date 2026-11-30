@@ -193,6 +193,7 @@
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="ins_fhl" model="bpm.law.package.line">
@@ -288,6 +289,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="ins_afs_2023_1" model="bpm.law.package.line">
@@ -300,6 +302,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">5_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="ins_afs_2023_12" model="bpm.law.package.line">
@@ -312,6 +315,7 @@
             <field name="sequence">130</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="ins_las" model="bpm.law.package.line">
@@ -324,6 +328,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="ins_diskr" model="bpm.law.package.line">
@@ -335,6 +340,7 @@
             <field name="sequence">140</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
     </data>

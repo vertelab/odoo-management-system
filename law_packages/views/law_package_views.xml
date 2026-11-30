@@ -48,7 +48,9 @@
                                         <field name="sfs_number"/>
                                         <field name="name"/>
                                         <field name="department" optional="hide"/>
+                                        <field name="system_id" optional="show"/>
                                         <field name="size_category" optional="show"/>
+                                        <field name="size_threshold" optional="hide"/>
                                         <field name="min_employees" optional="hide"/>
                                     </list>
                                 </field>

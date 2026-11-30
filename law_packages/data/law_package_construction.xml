@@ -27,6 +27,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_amf" model="bpm.law.package.line">
@@ -39,6 +40,7 @@
             <field name="sequence">15</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- AFS — myndighetsföreskrifter, hämtas inte från Riksdagen.
@@ -56,6 +58,7 @@
             <field name="sequence">20</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_afs_2023_13" model="bpm.law.package.line">
@@ -68,6 +71,7 @@
             <field name="sequence">25</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_afs_2023_1" model="bpm.law.package.line">
@@ -81,6 +85,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">5_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_afs_2023_10" model="bpm.law.package.line">
@@ -93,6 +98,7 @@
             <field name="sequence">35</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_afs_2023_11" model="bpm.law.package.line">
@@ -105,6 +111,7 @@
             <field name="sequence">40</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_afs_2023_12" model="bpm.law.package.line">
@@ -117,6 +124,7 @@
             <field name="sequence">45</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -171,6 +179,7 @@
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_utstationering_f" model="bpm.law.package.line">
@@ -182,6 +191,7 @@
             <field name="description">Verkställighet: anmälan, kontaktperson, dokumentation.</field>
             <field name="sequence">85</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_lou" model="bpm.law.package.line">
@@ -257,6 +267,7 @@
             <field name="sequence">120</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_brandfarligt" model="bpm.law.package.line">
@@ -269,6 +280,7 @@
             <field name="sequence">125</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_elsakerhet" model="bpm.law.package.line">
@@ -280,6 +292,7 @@
             <field name="description">Elinstallationer på bygget, behörighetskrav, tillfällig el.</field>
             <field name="sequence">130</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_farligt_gods" model="bpm.law.package.line">
@@ -291,6 +304,7 @@
             <field name="description">ADR-S. Gasol, diesel, sprängämnen, färg på bygget.</field>
             <field name="sequence">135</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -307,6 +321,7 @@
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="const_miljofarlig" model="bpm.law.package.line">
@@ -318,6 +333,7 @@
             <field name="description">A/B/C-verksamhet. Anmälan till kommunen innan drift.</field>
             <field name="sequence">145</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="const_egenkontroll" model="bpm.law.package.line">
@@ -329,6 +345,7 @@
             <field name="description">Dokumenterad egenkontroll för miljöfarlig verksamhet.</field>
             <field name="sequence">150</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="const_avfall" model="bpm.law.package.line">
@@ -340,6 +357,7 @@
             <field name="description">Bygg- och rivningsavfall: sorteringsplikt, farligt avfall, spårbarhet.</field>
             <field name="sequence">155</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -357,6 +375,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_las" model="bpm.law.package.line">
@@ -370,6 +389,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_seml" model="bpm.law.package.line">
@@ -383,6 +403,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="const_diskr" model="bpm.law.package.line">
@@ -395,6 +416,7 @@
             <field name="sequence">175</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -421,6 +443,7 @@
             <field name="description">Kamera på byggarbetsplats kräver tillstånd eller undantag.</field>
             <field name="sequence">185</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="const_rorledning" model="bpm.law.package.line">
@@ -432,6 +455,7 @@
             <field name="description">Vid anläggningsarbete med rörledningar.</field>
             <field name="sequence">190</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="const_abl" model="bpm.law.package.line">
@@ -489,7 +513,16 @@
             <field name="sequence">220</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
+
+
+    <!-- Informationssäkerhetssystemet seedas inte av någon OCA-modul.
+         mgmtsystem_info_security_manual är en manual, inte ett system.
+         Vi skapar det här så data-raderna har något att peka på. -->
+    <record id="system_info_security" model="mgmtsystem.system">
+        <field name="name">Information Security</field>
+    </record>
 
     </data>
 </odoo>

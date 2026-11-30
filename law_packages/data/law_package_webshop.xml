@@ -78,6 +78,7 @@
             <field name="size_threshold">250_emp_40m</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="web_lekk" model="bpm.law.package.line">
@@ -88,6 +89,7 @@
             <field name="description">Cookie-lagen. Samtycke för cookies, tracking, nyhetsbrev.</field>
             <field name="sequence">35</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <!-- Payments -->
@@ -141,6 +143,7 @@
             <field name="category">product</field>
             <field name="sequence">60</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- IP -->
@@ -184,6 +187,7 @@
             <field name="description">Producentansvar för förpackningar. Alla som säljer förpackade varor omfattas.</field>
             <field name="sequence">85</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <!-- Accessibility -->
@@ -238,6 +242,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="webshop_lso" model="bpm.law.package.line">
@@ -250,6 +255,7 @@
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="webshop_arl" model="bpm.law.package.line">

@@ -21,6 +21,7 @@
             <field name="description">Grundläggande livsmedelslagstiftning. Krav på säker mat, spårbarhet, egenkontroll.</field>
             <field name="sequence">10</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="rest_lmf" model="bpm.law.package.line">
@@ -32,6 +33,7 @@
             <field name="description">Kompletterande bestämmelser, registrering av livsmedelsanläggning hos kommunen.</field>
             <field name="sequence">15</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="rest_haccp" model="bpm.law.package.line">
@@ -43,6 +45,7 @@
             <field name="description">HACCP-principer, egenkontrollprogram, hygienkrav för livsmedelslokaler.</field>
             <field name="sequence">20</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="rest_markning" model="bpm.law.package.line">
@@ -54,6 +57,7 @@
             <field name="description">Märkning av mat, allergener — de 14 allergenerna måste deklareras för gäster.</field>
             <field name="sequence">25</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="rest_allergen" model="bpm.law.package.line">
@@ -65,6 +69,7 @@
             <field name="description">Skyldighet att informera om allergena ingredienser i mat som serveras.</field>
             <field name="sequence">30</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- Alcohol -->
@@ -118,6 +123,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="rest_las" model="bpm.law.package.line">
@@ -129,6 +135,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="rest_disk" model="bpm.law.package.line">
@@ -139,6 +146,7 @@
             <field name="sequence">70</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- Premises & Environment -->
@@ -151,6 +159,7 @@
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="rest_ordning" model="bpm.law.package.line">
@@ -209,6 +218,7 @@
             <field name="sequence">110</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="rest_smittskydd" model="bpm.law.package.line">
@@ -220,6 +230,7 @@
             <field name="description">Anmälningsplikt för livsmedelsburna smittor, hygienkrav för personal.</field>
             <field name="sequence">115</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- Core business laws -->
@@ -260,6 +271,7 @@
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="rest_kassareg" model="bpm.law.package.line">
@@ -283,6 +295,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="restaurant_arl" model="bpm.law.package.line">

@@ -170,8 +170,11 @@ class BPMLawPackage(models.Model):
             )
             if record:
                 line.document_law_id = record.id
-                if record.system_id:
-                    line.document_law_id.system_id = record.system_id
+                # The line wins: an explicit system on the package line is a
+                # statement about this business type, and should correct a law
+                # that was imported without one.
+                if line.system_id and record.system_id != line.system_id:
+                    record.system_id = line.system_id
 
         message = _(
             "'%(package)s': %(created)d nya, %(updated)d uppdaterade, "
@@ -250,6 +253,19 @@ class BPMLawPackageLine(models.Model):
     min_employees = fields.Integer(
         string="Min Employees",
         help="Minimum number of employees for this requirement to apply",
+    )
+
+    # ── Which management system the law belongs to ──────────
+    #
+    # A law is rarely relevant "in general": the Work Environment Act belongs
+    # to the work environment system, the Environmental Code to the
+    # environmental one. Without this the package imports laws with no system
+    # and the management system has nothing to file them under.
+
+    system_id = fields.Many2one(
+        "mgmtsystem.system", string="System",
+        help="The management system this law belongs to. Copied onto the law "
+             "when the package is applied.",
     )
 
     # ── Link to actual law record ───────────────────────────

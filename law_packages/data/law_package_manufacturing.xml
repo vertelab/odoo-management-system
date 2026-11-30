@@ -23,6 +23,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="mfg_amf" model="bpm.law.package.line">
@@ -36,6 +37,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="mfg_arbetstid" model="bpm.law.package.line">
@@ -49,6 +51,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="mfg_las" model="bpm.law.package.line">
@@ -62,6 +65,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- Product Safety -->
@@ -74,6 +78,7 @@
             <field name="description">Krav på att varor och tjänster är säkra. Anmälningsplikt vid farliga produkter.</field>
             <field name="sequence">30</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="mfg_prodans" model="bpm.law.package.line">
@@ -85,6 +90,7 @@
             <field name="description">Strikt ansvar för skador orsakade av produkter med säkerhetsbrist.</field>
             <field name="sequence">35</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="mfg_ce" model="bpm.law.package.line">
@@ -96,6 +102,7 @@
             <field name="description">CE-märkning, maskinsäkerhet, tekniska krav på maskiner.</field>
             <field name="sequence">40</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- Environmental -->
@@ -109,6 +116,7 @@
             <field name="sequence">50</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="mfg_mfb" model="bpm.law.package.line">
@@ -120,6 +128,7 @@
             <field name="description">Klassificering av verksamheter (A, B, C), anmälnings- och tillståndsplikt.</field>
             <field name="sequence">55</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <record id="mfg_avfall" model="bpm.law.package.line">
@@ -131,6 +140,7 @@
             <field name="description">Hantering av avfall, farligt avfall, producentansvar.</field>
             <field name="sequence">60</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_environment.system_environment"/>
         </record>
 
         <!-- Chemicals -->
@@ -143,6 +153,7 @@
             <field name="description">Registrering, utvärdering, tillstånd och begränsning av kemikalier.</field>
             <field name="sequence">70</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="mfg_clp" model="bpm.law.package.line">
@@ -154,6 +165,7 @@
             <field name="description">Klassificering, märkning och förpackning av kemikalier.</field>
             <field name="sequence">75</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- Safety -->
@@ -167,6 +179,7 @@
             <field name="sequence">80</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="mfg_el" model="bpm.law.package.line">
@@ -179,6 +192,7 @@
             <field name="sequence">85</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- Premises -->
@@ -243,6 +257,7 @@
             <field name="sequence">140</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="manufacturing_afs_2023_12" model="bpm.law.package.line">
@@ -255,6 +270,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="manufacturing_lso" model="bpm.law.package.line">
@@ -267,6 +283,7 @@
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="manufacturing_arl" model="bpm.law.package.line">

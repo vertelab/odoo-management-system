@@ -68,6 +68,7 @@
             <field name="size_threshold">250_emp_40m</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <!-- Client money -->
@@ -164,6 +165,7 @@
             <field name="min_employees">1</field>
             <field name="size_threshold">50_employees</field>
             <field name="size_category">medium</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="law_las_adv" model="bpm.law.package.line">
@@ -175,6 +177,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="law_disk_adv" model="bpm.law.package.line">
@@ -185,6 +188,7 @@
             <field name="sequence">85</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="law_firm_afs_2023_12" model="bpm.law.package.line">
@@ -197,6 +201,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="law_firm_lso" model="bpm.law.package.line">
@@ -209,6 +214,7 @@
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="law_firm_arl" model="bpm.law.package.line">
@@ -239,6 +245,7 @@
             <field name="sequence">100</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="law_firm_fl" model="bpm.law.package.line">

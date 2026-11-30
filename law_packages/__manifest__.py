@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'BPM: Law Packages',
-    'version': '18.0.1.10.0',
+    'version': '18.0.1.11.0',
     'summary': 'Pre-configured law packages for different business types.',
     'category': 'Management',
     'description': """
@@ -27,9 +27,16 @@ Features:
     'author': 'Vertel Sverige AB',
     'website': 'https://vertel.se',
     'license': 'AGPL-3',
+    # The four standard modules are here so the package lines can reference
+    # their systems by xmlid. A law is rarely relevant "in general": the Work
+    # Environment Act belongs to the work environment system, the
+    # Environmental Code to the environmental one.
     'depends': [
         'mgmtsystem_law',
         'document_law',
+        'mgmtsystem_quality',
+        'mgmtsystem_environment',
+        'mgmtsystem_health_safety',
     ],
     'data': [
         'security/ir.model.access.csv',

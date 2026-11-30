@@ -66,6 +66,7 @@
             <field name="category">product</field>
             <field name="sequence">40</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="retail_prodans" model="bpm.law.package.line">
@@ -75,6 +76,7 @@
             <field name="category">product</field>
             <field name="sequence">45</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <record id="retail_ce" model="bpm.law.package.line">
@@ -85,6 +87,7 @@
             <field name="description">Importerade varor måste ha CE-märkning. Importör = ansvarig.</field>
             <field name="sequence">47</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- Chemicals (for stores selling chemicals, paint, etc.) -->
@@ -95,6 +98,7 @@
             <field name="category">product</field>
             <field name="sequence">50</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
         </record>
 
         <!-- Premises -->
@@ -118,6 +122,7 @@
             <field name="size_threshold">50_employees</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- Opening hours -->
@@ -153,6 +158,7 @@
             <field name="size_threshold">50_employees</field>
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="retail_las" model="bpm.law.package.line">
@@ -164,6 +170,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="retail_arbetstid" model="bpm.law.package.line">
@@ -176,6 +183,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- Core -->
@@ -216,6 +224,7 @@
             <field name="sequence">130</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="retail_kamerab" model="bpm.law.package.line">
@@ -227,6 +236,7 @@
             <field name="description">Tillstånd för butikskameror, skyltning, gallring.</field>
             <field name="sequence">135</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="retail_afs_2023_12" model="bpm.law.package.line">
@@ -239,6 +249,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="retail_arl" model="bpm.law.package.line">

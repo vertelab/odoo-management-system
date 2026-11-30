@@ -94,6 +94,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">medium</field>
             <field name="size_threshold">50_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="consulting_las" model="bpm.law.package.line">
@@ -107,6 +108,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="consulting_disk" model="bpm.law.package.line">
@@ -119,6 +121,7 @@
             <field name="sequence">80</field>
             <field name="size_category">small</field>
             <field name="size_threshold">10_employees</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <!-- Data Protection -->
@@ -132,6 +135,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <record id="consulting_lekk" model="bpm.law.package.line">
@@ -143,6 +147,7 @@
             <field name="description">Regler för elektronisk kommunikation, cookies, datalagring.</field>
             <field name="sequence">100</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="law_packages.system_info_security"/>
         </record>
 
         <!-- IP -->
@@ -223,6 +228,7 @@
             <field name="sequence">90</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
         <record id="consulting_lso" model="bpm.law.package.line">
@@ -235,6 +241,7 @@
             <field name="sequence">95</field>
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
+            <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
         </record>
 
     </data>
