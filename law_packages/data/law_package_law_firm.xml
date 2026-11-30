@@ -10,6 +10,9 @@
             <field name="description">Laws for law firms: professional conduct, client confidentiality, anti-money laundering, bar association rules, plus standard business laws.</field>
             <field name="business_type">law_firm</field>
             <field name="size_category">small</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
+            <field name="source_ids" ref="document_law.source_manual"/>
         </record>
 
         <!-- Professional -->
@@ -33,6 +36,7 @@
             <field name="description">Etiska regler för advokater: oberoende, lojalitet, diskretion, intressekonflikter.</field>
             <field name="sequence">15</field>
             <field name="size_category">micro</field>
+            <field name="source_id" ref="document_law.source_manual"/>
         </record>
 
         <!-- Money Laundering -->
@@ -80,6 +84,7 @@
             <field name="description">Särskilda regler för hantering av klientmedel, separata klientmedelskonton.</field>
             <field name="sequence">35</field>
             <field name="size_category">micro</field>
+            <field name="source_id" ref="document_law.source_manual"/>
         </record>
 
         <!-- Dispute resolution -->
@@ -202,6 +207,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="law_firm_lso" model="bpm.law.package.line">

@@ -48,12 +48,18 @@
                                         <field name="sfs_number"/>
                                         <field name="name"/>
                                         <field name="department" optional="hide"/>
+                                        <field name="source_id" optional="show"/>
                                         <field name="system_id" optional="show"/>
                                         <field name="size_category" optional="show"/>
                                         <field name="size_threshold" optional="hide"/>
                                         <field name="min_employees" optional="hide"/>
                                     </list>
                                 </field>
+                            </page>
+                            <page string="Sources" name="sources">
+                                <group>
+                                    <field name="source_ids" widget="many2many_tags"/>
+                                </group>
                             </page>
                             <page string="Active For" name="companies">
                                 <field name="company_ids" widget="many2many_tags"/>

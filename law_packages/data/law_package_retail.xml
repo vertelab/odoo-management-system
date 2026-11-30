@@ -10,6 +10,9 @@
             <field name="description">Laws for retail stores: consumer sales, pricing, returns, premises, employment, and product safety.</field>
             <field name="business_type">retail</field>
             <field name="size_category">small</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
+            <field name="source_ids" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Consumer Sales -->
@@ -88,6 +91,7 @@
             <field name="sequence">47</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Chemicals (for stores selling chemicals, paint, etc.) -->
@@ -99,6 +103,7 @@
             <field name="sequence">50</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Premises -->
@@ -250,6 +255,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="retail_arl" model="bpm.law.package.line">

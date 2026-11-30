@@ -9,6 +9,9 @@
             <field name="name">Manufacturing — Tillverkande företag</field>
             <field name="description">Laws for manufacturing companies: work environment, product safety, environmental, chemicals, premises, and transport.</field>
             <field name="business_type">manufacturing</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
+            <field name="source_ids" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Work Environment -->
@@ -154,6 +157,7 @@
             <field name="sequence">70</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <record id="mfg_clp" model="bpm.law.package.line">
@@ -166,6 +170,7 @@
             <field name="sequence">75</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Safety -->
@@ -271,6 +276,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="manufacturing_lso" model="bpm.law.package.line">

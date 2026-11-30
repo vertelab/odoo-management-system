@@ -10,6 +10,9 @@
             <field name="description">Laws for web shops: distance selling, e-commerce, consumer rights, cookies, GDPR, marketing, payments, and logistics.</field>
             <field name="business_type">webshop</field>
             <field name="size_category">small</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
+            <field name="source_ids" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Distance Selling -->
@@ -55,6 +58,7 @@
             <field name="description">Transparens, rapporteringskrav, klagomålshantering. Gäller alla onlineplattformar.</field>
             <field name="sequence">25</field>
             <field name="size_category">micro</field>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <record id="web_dma" model="bpm.law.package.line">
@@ -65,6 +69,7 @@
             <field name="description">Gäller större plattformar. Rättvis konkurrens på digitala marknader.</field>
             <field name="sequence">27</field>
             <field name="size_category">micro</field>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- GDPR / ePrivacy -->
@@ -112,6 +117,7 @@
             <field name="description">Stark kundautentisering (SCA), öppna betalgränssnitt.</field>
             <field name="sequence">45</field>
             <field name="size_category">micro</field>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <!-- Marketing -->
@@ -243,6 +249,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="webshop_lso" model="bpm.law.package.line">

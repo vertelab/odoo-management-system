@@ -10,6 +10,8 @@
             <field name="description">Laws for a bookkeeping and accounting firm: the client money laundering duty, the Bookkeeping Act as a professional obligation, tax filing on behalf of clients, and the confidentiality that follows from handling someone else's finances.</field>
             <field name="business_type">accounting</field>
             <field name="size_category">micro</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -270,6 +272,7 @@
             <field name="size_category">small</field>
             <field name="size_threshold">5_employees</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="acc_afs_2023_12" model="bpm.law.package.line">
@@ -283,6 +286,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="acc_las" model="bpm.law.package.line">

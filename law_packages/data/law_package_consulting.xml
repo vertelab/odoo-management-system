@@ -9,6 +9,8 @@
             <field name="name">Consulting Firm — Konsultbyrå</field>
             <field name="description">Essential laws for consulting firms: corporate law, accounting, data protection, employment, IP, and marketing.</field>
             <field name="business_type">consulting</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <!-- Corporate -->
@@ -229,6 +231,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="consulting_lso" model="bpm.law.package.line">

@@ -10,6 +10,8 @@
             <field name="description">Laws for an insurance broker distributing non-life, life and investment products: the Finansinspektionen licence, the demands-and-needs test, the investment advice rules, and the money laundering duty that follows from handling a client's money.</field>
             <field name="business_type">insurance</field>
             <field name="size_category">micro</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <!-- ══════════════════════════════════════════════════════ -->
@@ -303,6 +305,7 @@
             <field name="size_category">small</field>
             <field name="size_threshold">5_employees</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="ins_afs_2023_12" model="bpm.law.package.line">
@@ -316,6 +319,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="ins_las" model="bpm.law.package.line">

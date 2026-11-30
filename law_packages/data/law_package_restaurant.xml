@@ -9,6 +9,10 @@
             <field name="name">Restaurant — Restaurang</field>
             <field name="description">Laws for restaurants: food safety, alcohol, tobacco, work environment, premises, and consumer protection.</field>
             <field name="business_type">restaurant</field>
+
+            <field name="source_ids" ref="document_law.source_arbetsmiljoverket"/>
+            <field name="source_ids" ref="document_law.source_eurlex"/>
+            <field name="source_ids" ref="document_law.source_livsmedelsverket"/>
         </record>
 
         <!-- Food Safety -->
@@ -46,6 +50,7 @@
             <field name="sequence">20</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <record id="rest_markning" model="bpm.law.package.line">
@@ -58,6 +63,7 @@
             <field name="sequence">25</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_eurlex"/>
         </record>
 
         <record id="rest_allergen" model="bpm.law.package.line">
@@ -70,6 +76,7 @@
             <field name="sequence">30</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_quality.system_quality"/>
+            <field name="source_id" ref="document_law.source_livsmedelsverket"/>
         </record>
 
         <!-- Alcohol -->
@@ -296,6 +303,7 @@
             <field name="min_employees">1</field>
             <field name="size_category">micro</field>
             <field name="system_id" ref="mgmtsystem_health_safety.system_audit"/>
+            <field name="source_id" ref="document_law.source_arbetsmiljoverket"/>
         </record>
 
         <record id="restaurant_arl" model="bpm.law.package.line">

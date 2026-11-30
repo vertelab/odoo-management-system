@@ -107,6 +107,20 @@ class BPMLawPackage(models.Model):
         compute="_compute_law_count", string="Number of Laws",
     )
 
+    # ── Which sources this package needs ────────────────────
+    #
+    # A package tells you which publishers it depends on: the restaurant
+    # package needs Riksdagen for the statutes, Livsmedelsverket for LIVSFS
+    # and EUR-Lex for the hygiene regulation. Declaring it here means the
+    # sources can be checked before an import, not discovered halfway.
+
+    source_ids = fields.Many2many(
+        "document.law.source", string="Sources",
+        compute="_compute_source_ids", store=True, readonly=False,
+        help="The publishers this package draws on. Derived from the lines, "
+             "but editable to declare a source before its first line exists.",
+    )
+
     # ── Track which companies use this package ──────────────
 
     company_ids = fields.Many2many(
@@ -120,6 +134,11 @@ class BPMLawPackage(models.Model):
     def _compute_law_count(self):
         for rec in self:
             rec.law_count = len(rec.line_ids)
+
+    @api.depends("line_ids.source_id")
+    def _compute_source_ids(self):
+        for rec in self:
+            rec.source_ids = rec.line_ids.mapped("source_id")
 
     def action_apply_to_company(self):
         """Fetch every law in this package into document.law.
@@ -170,6 +189,8 @@ class BPMLawPackage(models.Model):
             )
             if record:
                 line.document_law_id = record.id
+                if line.source_id and record.source_id != line.source_id:
+                    record.source_id = line.source_id
                 # The line wins: an explicit system on the package line is a
                 # statement about this business type, and should correct a law
                 # that was imported without one.
@@ -253,6 +274,19 @@ class BPMLawPackageLine(models.Model):
     min_employees = fields.Integer(
         string="Min Employees",
         help="Minimum number of employees for this requirement to apply",
+    )
+
+    # ── Where the text comes from ───────────────────────────
+    #
+    # A row with an SFS number is fetched from Riksdagen by default, but
+    # "2023:508" and "AFS 2023:3" are not in the statute register at all.
+    # Without a source the importer can only report them as manual; with one
+    # it knows where to look.
+
+    source_id = fields.Many2one(
+        "document.law.source", string="Source",
+        help="Where this law is published. Leave empty to resolve by "
+             "designation — Riksdagen for SFS, manual otherwise.",
     )
 
     # ── Which management system the law belongs to ──────────
