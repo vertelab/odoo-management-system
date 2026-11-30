@@ -82,7 +82,6 @@ Law Acknowledgement
         'security/ir.model.access.csv',
         'security/security.xml',
         'views/law_acknowledgement.xml',
-        'views/document_law.xml',
         'views/menu.xml',
     ],
     'application': False,
