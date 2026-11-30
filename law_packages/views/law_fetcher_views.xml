@@ -7,7 +7,7 @@
             <form string="Hämta föreskrift">
                 <group>
                     <group>
-                        <field name="source"/>
+                        <field name="source_id"/>
                         <field name="designation"/>
                     </group>
                     <group>

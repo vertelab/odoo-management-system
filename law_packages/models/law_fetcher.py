@@ -10,80 +10,71 @@ from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
-# Myndigheter som publicerar föreskrifter som statiska PDF:er men saknar
-# RSS. Sökvägarna är förutsägbara: beteckningen räknas om till filnamn.
-#
-# Boverket är en Blazor-app — portalen går inte att skrapa, men PDF:erna
-# ligger på rinfo.boverket.se/BFS{år}-{nr}/pdf/. Elsäkerhetsverket har
-# vanliga statiska filer under /globalassets/foreskrifter/.
-#
-# Arbetsmiljöverket har ingen förutsägbar sökväg; AFS läggs in manuellt
-# eller via document.law:s egen import.
-SOURCES = {
-    'boverket': {
-        'name': 'Boverket',
-        'url_template': 'https://rinfo.boverket.se/BFS{year}-{num}/pdf/BFS{year}-{num}.pdf',
-    },
-    'elsakerhetsverket': {
-        'name': 'Elsäkerhetsverket',
-        'url_template': 'https://elsakerhetsverket.se/globalassets/foreskrifter/elsak-fs-{year}-{num}.pdf',
-    },
-}
-
 
 class LawFetcher(models.TransientModel):
-    """Hämtar föreskrifter som PDF när myndigheten saknar RSS.
+    """Hämtar en föreskrift och kontrollerar att den finns.
 
-    Vi kan inte prenumerera på AFS, BFS eller ELSÄK-FS — ingen av dem har
-    en feed. Men de publicerar statiska PDF:er på förutsägbara sökvägar.
-    Den här wizarden tar en beteckning, bygger URL:en och kontrollerar att
-    filen finns. Den laddar inte ner innehållet: document.law äger
-    lagposten, och en PDF är ett dokument — inte en lagtext vi kan söka i.
+    Adressen kommer från document.law.source, inte från en dict här. Tidigare
+    fanns url_template på två ställen — här och i källmodellen — och de kunde
+    glida isär utan att någon märkte det. Nu finns den på ett ställe, och den
+    här wizarden är en konsument av den.
+
+    Den laddar inte ner innehållet: document.law äger lagposten, och en PDF är
+    ett dokument — inte en lagtext vi kan söka i.
     """
 
     _name = 'law.fetcher'
-    _description = 'Hämta föreskrift som PDF'
+    _description = 'Hämta föreskrift'
 
-    source = fields.Selection(
-        selection=[
-            ('boverket', 'Boverket (BFS)'),
-            ('elsakerhetsverket', 'Elsäkerhetsverket (ELSÄK-FS)'),
-        ],
-        string='Myndighet', required=True, default='boverket',
+    source_id = fields.Many2one(
+        'document.law.source', string='Källa', required=True,
+        domain="[('url_template', '!=', False)]",
+        help='Källan avgör adressen. Endast källor med en URL-mall kan '
+             'hämta automatiskt.',
     )
     designation = fields.Char(
         string='Beteckning', required=True,
-        placeholder='t.ex. 2025:11 eller 2022:3',
-        help='År:nummer, utan myndighetsprefix.',
+        placeholder='t.ex. 2023:3 eller 2025:11',
+        help='År:nummer, med eller utan myndighetsprefix.',
     )
     url = fields.Char(string='URL', compute='_compute_url')
     available = fields.Boolean(string='Filen finns', readonly=True)
     http_status = fields.Integer(string='HTTP-status', readonly=True)
     checked = fields.Boolean(readonly=True)
 
-    @api.depends('source', 'designation')
+    @api.depends('source_id', 'designation')
     def _compute_url(self):
         for rec in self:
             rec.url = rec._build_url()
 
     def _build_url(self):
+        """Adressen, från källans mall.
+
+        Källan äger både mall och prefixavskalning — se
+        document.law.source._url_for. Att bygga URL:en här hade varit att
+        återinföra den andra sanningen.
+        """
         self.ensure_one()
-        if not self.designation or ':' not in self.designation:
+        if not self.source_id or not self.designation:
             return False
-        year, num = self.designation.split(':', 1)
-        template = SOURCES[self.source]['url_template']
-        return template.format(year=year.strip(), num=num.strip())
+        return self.source_id._url_for(self.designation)
 
     def action_check(self):
         """Kontrollera att filen finns, utan att ladda ner den.
 
-        HEAD räcker: vi vill veta om sökvägen är rätt, inte läsa
-        innehållet. En föreskrift är ofta flera hundra kilobyte och
-        behöver inte passera Odoo för att vi ska veta att den finns.
+        HEAD räcker: vi vill veta om sökvägen är rätt, inte läsa innehållet.
+        En föreskrift är ofta flera hundra kilobyte och behöver inte passera
+        Odoo för att vi ska veta att den finns.
         """
         self.ensure_one()
         if not self.url:
-            raise UserError(_('Ange beteckning som år:nummer, t.ex. 2025:11.'))
+            raise UserError(_(
+                'Kunde inte bygga en adress av %(designation)s hos '
+                '%(source)s. Kontrollera att beteckningen är år:nummer.',
+            ) % {
+                'designation': self.designation,
+                'source': self.source_id.name,
+            })
         try:
             response = requests.head(self.url, timeout=15, allow_redirects=True)
         except requests.RequestException as exc:
@@ -92,6 +83,13 @@ class LawFetcher(models.TransientModel):
             'http_status': response.status_code,
             'available': response.status_code == 200,
             'checked': True,
+        })
+        # The source records the outcome, so a broken template is visible
+        # where the template lives rather than only in this transient record.
+        self.source_id.write({
+            'last_sync': fields.Datetime.now(),
+            'last_status': '%s — HTTP %s' % (
+                self.designation, response.status_code),
         })
         if response.status_code != 200:
             raise UserError(
