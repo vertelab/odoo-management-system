@@ -539,26 +539,28 @@ class BPMLawImport(models.TransientModel):
             sfs_list = list(SFS_LAW_DATABASE.keys())
 
         created = 0
-        existing = self.env["document.law"].search([
-            ("company_id", "=", self.company_id.id),
-            ("rss_dok_id", "!=", False),
-        ]).mapped("rss_dok_id")
+        skipped = []
 
         for sfs in sfs_list:
             law = SFS_LAW_DATABASE.get(sfs)
-            if not law or sfs in existing:
+            if not law:
+                skipped.append(sfs)
                 continue
-
-            if sfs not in existing:
-                self.env["document.law"].create({
-                    "company_id": self.company_id.id,
-                    "rss_dok_id": sfs,
-                    "rss_titel": law["name"],
-                    "rss_typ": "SFS",
-                    "rss_organ": law.get("department", ""),
-                    "stage": "draft",
-                    "active": True,
-                })
+            # Go through the same helper as every other import path. Writing
+            # the record by hand here produced a stub whose rss_dok_id was the
+            # bare designation ("2018:218"), which did not collide with the
+            # imported record ("sfs-2018-218") — so one law became two rows.
+            # The helper normalises the id, fetches the text and upserts.
+            try:
+                result = self.env["document.law"].with_company(
+                    self.company_id
+                ).import_law_by_designation(sfs)
+            except Exception as exc:  # noqa: BLE001 — one law must not stop the run
+                _logger.warning(
+                    "law_packages: could not import %s: %s", sfs, exc)
+                skipped.append(sfs)
+                continue
+            if result == "created":
                 created += 1
 
         return {

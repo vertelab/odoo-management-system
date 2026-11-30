@@ -84,7 +84,19 @@ class MgmtsystemAddLawWizard(models.TransientModel):
             for allowed_company in allowed_company_ids:
                 record['company_id'] = allowed_company.id
 
-            self.env["document.law"].create(record)
+            # Upsert, not create. document.law now carries
+            # unique(company_id, rss_dok_id), and a plain create() would raise
+            # on the second attempt for a law that is already imported — which
+            # is the normal case when a user re-fetches a law to refresh it.
+            Law = self.env["document.law"]
+            existing = Law.search([
+                ("company_id", "=", record["company_id"]),
+                ("rss_dok_id", "=", record["rss_dok_id"]),
+            ], limit=1)
+            if existing:
+                existing.write(record)
+            else:
+                Law.create(record)
         except Exception as e:
             raise UserError(_(e))
         

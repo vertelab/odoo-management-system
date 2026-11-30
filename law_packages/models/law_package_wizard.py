@@ -1,7 +1,11 @@
 # Copyright (C) 2026 Vertel Sverige AB (<https://vertel.se>).
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import logging
+
 from odoo import _, api, fields, models
+
+_logger = logging.getLogger(__name__)
 
 
 class LawPackageWizard(models.TransientModel):
@@ -137,22 +141,32 @@ class LawPackageWizard(models.TransientModel):
         self.ensure_one()
         DocumentLaw = self.env['document.law']
         created = DocumentLaw.browse()
+        manual = []
         for line in self.line_ids:
             if line.document_law_id:
                 continue
-            existing = DocumentLaw.search([
-                ('rss_beteckning', '=', line.sfs_number),
-            ], limit=1) if line.sfs_number else DocumentLaw.browse()
-            if existing:
-                line.document_law_id = existing
+            if not line.sfs_number:
+                manual.append(line.name)
                 continue
-            law = DocumentLaw.create({
-                'rss_titel': line.name,
-                'rss_beteckning': line.sfs_number or False,
-                'rss_organ': line.department or False,
-            })
-            line.document_law_id = law
-            created |= law
+            # Same helper as every other import path. Creating the record by
+            # hand left rss_dok_id empty, so the row could never be found again
+            # by designation and a re-run would create a second one.
+            try:
+                DocumentLaw.with_company(self.env.company).import_law_by_designation(
+                    line.sfs_number)
+            except Exception as exc:  # noqa: BLE001 + UserError for agencies
+                _logger.info(
+                    "law_packages: %s needs manual fetching: %s",
+                    line.sfs_number, exc)
+                manual.append(line.name)
+                continue
+            law = DocumentLaw.search([
+                ('company_id', '=', self.env.company.id),
+                ('rss_beteckning', '=', line.sfs_number),
+            ], limit=1)
+            if law:
+                line.document_law_id = law
+                created |= law
         return {
             'type': 'ir.actions.act_window',
             'name': _('Skapade lagar'),
