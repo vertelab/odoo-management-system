@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Referensen under Extra Information, bredvid system_id — det är där
+         åtgärdens sammanhang hör hemma, inte i huvudgruppen som är vad/vem/när. -->
+
+    <record id="view_mgmtsystem_action_form_reference" model="ir.ui.view">
+        <field name="name">mgmtsystem.action.form.reference</field>
+        <field name="model">mgmtsystem.action</field>
+        <field name="inherit_id" ref="mgmtsystem_action.view_mgmtsystem_action_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='extra']//field[@name='system_id']" position="after">
+                <field name="source_reference"
+                       options="{'no_create': True, 'no_open': False}"
+                       placeholder="Policy, avvikelse, lag …"/>
+                <field name="source_name" invisible="not source_name"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Länken i listan. Reference-fältet renderas som en klickbar länk av
+         sig självt, så det räcker att ta med det — men bara när det är ifyllt,
+         annars blir kolumnen en rad tomma streck. -->
+
+    <record id="view_mgmtsystem_action_tree_reference" model="ir.ui.view">
+        <field name="name">mgmtsystem.action.list.reference</field>
+        <field name="model">mgmtsystem.action</field>
+        <field name="inherit_id" ref="mgmtsystem_action.view_mgmtsystem_action_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="source_reference" optional="show"
+                       widget="reference"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mgmtsystem_action_search_reference" model="ir.ui.view">
+        <field name="name">mgmtsystem.action.search.reference</field>
+        <field name="model">mgmtsystem.action</field>
+        <field name="inherit_id" ref="mgmtsystem_action.view_mgmtsystem_action_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="has_reference" string="Har referens"
+                        domain="[('source_reference','!=',False)]"/>
+                <filter name="no_reference" string="Utan referens"
+                        domain="[('source_reference','=',False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
