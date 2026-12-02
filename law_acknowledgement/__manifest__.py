@@ -20,7 +20,7 @@
 
 {
     'name': 'Management System: Law Acknowledgement',
-    'version': '3.0',
+    'version': '4.0',
     'summary': 'Who read which version of which law, and when.',
     'category': 'Management',
     'description': """

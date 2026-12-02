@@ -24,7 +24,7 @@ law.acknowledgement was the first version of this model, before the shape was
 recognised as generic. It now shares the table with document.acknowledgement
 and adds nothing but a law-shaped API:
 
-    law_id        reads and writes res_id when res_model is document.law
+    law_id        reads and writes source when it points at document.law
     law_beteckning  the law's designation
     role_ids      the generic role relation, under the old name
 
@@ -82,24 +82,23 @@ class LawAcknowledgement(models.Model):
     # they map onto the same columns. These two are the ones the generic
     # model actually stores; law_id is a view over them.
 
-    res_model = fields.Char(
-        string="Document type", index=True,
+    source = fields.Reference(
+        selection=lambda self: self.env["document.acknowledgement"]
+        ._source_selection(),
+        string="Dokument",
     )
-    res_id = fields.Integer(
-        string="Document", index=True,
-    )
-    res_name = fields.Char(string="Document name")
+    source_name = fields.Char(string="Dokumentnamn")
     version_detail = fields.Char()
 
     # ── The law-shaped API ────────────────────────────────────────────
 
-    # Not stored: the column that carries this is res_id. A stored compute
+    # Not stored: the column that carries this is source. A stored compute
     # would ask the ORM for a law_id column that does not exist in the shared
-    # table — which is what the first run after migration hit.
+    # table.
     law_id = fields.Many2one(
         "document.law", string="Law", ondelete="restrict",
         compute="_compute_law_id", search="_search_law_id", readonly=False,
-        help="Reads and writes res_id when res_model is document.law.",
+        help="Läses och skrivs via source när den pekar på document.law.",
     )
     law_beteckning = fields.Char(
         related="law_id.rss_beteckning", readonly=True,
@@ -162,10 +161,12 @@ class LawAcknowledgement(models.Model):
 
     # ── Bridge to the generic columns ─────────────────────────────────
 
-    @api.depends("res_id", "res_model")
+    @api.depends("source")
     def _compute_law_id(self):
         for rec in self:
-            rec.law_id = rec.res_id if rec.res_model == "document.law" else False
+            model_name, _, res_id = str(rec.source or "").partition(",")
+            rec.law_id = int(res_id) if (
+                model_name == "document.law" and res_id.isdigit()) else False
 
     @api.depends("employee_id", "law_id", "version")
     def _compute_name(self):
@@ -183,11 +184,8 @@ class LawAcknowledgement(models.Model):
         return [("id", "in", generic_ids)]
 
     def _search_law_id(self, operator, value):
-        """Filter by law through the generic columns."""
-        return [
-            ("res_model", "=", "document.law"),
-            ("res_id", operator, value),
-        ]
+        """Filter by law through the Reference column."""
+        return [("source", "=", "document.law,%s" % value)]
 
     @api.depends("version", "law_id.rss_subtitel")
     def _compute_is_stale(self):
@@ -214,21 +212,13 @@ class LawAcknowledgement(models.Model):
         apart inside the same table.
         """
         for vals in vals_list:
-            if vals.get("law_id") and not vals.get("res_id"):
-                vals["res_id"] = vals["law_id"]
-                vals["res_model"] = "document.law"
-            if not vals.get("version") and vals.get("law_id"):
-                law = self.env["document.law"].browse(vals["law_id"])
-                vals["version"] = law.rss_subtitel or ""
-            if not vals.get("res_name") and vals.get("law_id"):
-                law = self.env["document.law"].browse(vals["law_id"])
-                vals["res_name"] = law.display_name
+            if vals.get("law_id") and not vals.get("source"):
+                vals["source"] = "document.law,%s" % vals["law_id"]
         return super().create(vals_list)
 
     def write(self, vals):
-        if vals.get("law_id") and not vals.get("res_id"):
-            vals["res_id"] = vals["law_id"]
-            vals["res_model"] = "document.law"
+        if vals.get("law_id") and not vals.get("source"):
+            vals["source"] = "document.law,%s" % vals["law_id"]
         return super().write(vals)
 
     def _mirror_to_resume_line(self):

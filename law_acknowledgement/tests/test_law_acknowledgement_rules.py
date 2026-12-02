@@ -85,9 +85,8 @@ class TestLawAcknowledgementRules(BaseCommon):
             {
                 "employee_id": employee.id,
                 "acknowledged_on": "2026-01-01",
-                "res_id": cls._law.id,
-                "res_model": "document.law",
-                "res_name": cls._law.display_name,
+                "source": "document.law,%s" % cls._law.id,
+                "source_name": cls._law.display_name,
                 "version": cls._law.rss_subtitel or "2026:1",
             }
         )
