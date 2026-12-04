@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Settings toggle for the ISO 14001 EMS shell.
+         Must be an extension of mgmtsystem.res_config_settings_view_form:
+         a primary res.config.settings form view with an empty <form/> arch
+         wins the primary-view election (priority 16, same as base) and
+         renders the whole Settings page blank. -->
     <record id="view_iso14001_res_config" model="ir.ui.view">
-        <field name="name">res.config.settings.iso14001</field>
+        <field name="name">res.config.settings.view.form.iso14001</field>
         <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mgmtsystem.res_config_settings_view_form"/>
+        <field name="priority" eval="16"/>
         <field name="arch" type="xml">
-            <form/>
+            <xpath expr="//block[@name='mgmtsystem_applications_setting']" position="inside">
+                <setting string="ISO 14001:2026 — Miljöledning (EMS)"
+                         help="Aktivera miljöledningssystemet: klausuler 4–10, gap-analys, miljöpolicy, miljöaspekter, lagkravsregister och miljömål.">
+                    <field name="module_mgmtsystem_14001"/>
+                </setting>
+            </xpath>
         </field>
     </record>
 </odoo>
