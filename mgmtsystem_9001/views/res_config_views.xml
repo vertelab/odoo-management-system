@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Settings toggle for the ISO 9001 QMS shell.
+         Must be an extension of mgmtsystem.res_config_settings_view_form:
+         a primary res.config.settings form view with an empty <form/> arch
+         wins the primary-view election (priority 16, same as base) and
+         renders the whole Settings page blank. -->
     <record id="view_iso9001_res_config" model="ir.ui.view">
-        <field name="name">res.config.settings.iso9001</field>
+        <field name="name">res.config.settings.view.form.iso9001</field>
         <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mgmtsystem.res_config_settings_view_form"/>
+        <field name="priority" eval="16"/>
         <field name="arch" type="xml">
-            <form/>
+            <xpath expr="//block[@name='mgmtsystem_applications_setting']" position="inside">
+                <setting string="ISO 9001:2026 — Kvalitetsledning (QMS)"
+                         help="Aktivera kvalitetsledningssystemet: klausuler 4–10, gap-analys, kvalitetsprocesser och kvalitetsmål.">
+                    <field name="module_mgmtsystem_9001"/>
+                </setting>
+            </xpath>
         </field>
     </record>
 </odoo>
